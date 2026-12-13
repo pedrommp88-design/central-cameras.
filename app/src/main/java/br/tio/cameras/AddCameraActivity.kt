@@ -26,6 +26,8 @@ class AddCameraActivity : AppCompatActivity() {
     private lateinit var more: View
     private var editing: Camera? = null
     private var searching = false
+    private var saving = false
+    private var xaddr: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -120,12 +122,14 @@ class AddCameraActivity : AppCompatActivity() {
 
     private fun pick(f: Found) {
         ip.setText(f.ip)
+        xaddr = f.xaddr
         setBrand(f.marca)
         info.text = "Câmera encontrada: ${f.nome} (${f.ip}). Agora é só dar um nome e salvar."
         if (nome.text.isNullOrBlank()) nome.requestFocus()
     }
 
     private fun save() {
+        if (saving) return
         val n = nome.text?.toString()?.trim().orEmpty()
         val i = ip.text?.toString()?.trim().orEmpty()
         if (n.isEmpty()) { nome.error = "Dê um nome para a câmera"; nome.requestFocus(); return }
@@ -133,7 +137,6 @@ class AddCameraActivity : AppCompatActivity() {
             info.text = "Ainda falta achar a câmera: toque em Procurar câmeras no Wi-Fi."
             return
         }
-        val list = CameraStore.load(this)
         val cam = Camera(
             id = editing?.id ?: "c${System.currentTimeMillis()}",
             nome = n,
@@ -145,10 +148,43 @@ class AddCameraActivity : AppCompatActivity() {
             canal = canal.text?.toString()?.trim().orEmpty().ifBlank { "1" },
             serial = serial.text?.toString()?.trim().orEmpty(),
         )
+        saving = true
+        val btn = findViewById<MaterialButton>(R.id.btnSave)
+        btn.isEnabled = false
+        btn.text = "Conectando…"
+        Thread {
+            val (res, authFail) = Detect.run(cam, xaddr) { step -> runOnUiThread { info.text = step } }
+            runOnUiThread {
+                saving = false
+                btn.isEnabled = true
+                btn.text = "Salvar câmera"
+                when {
+                    res != null -> {
+                        cam.path = res.path
+                        cam.porta = res.port
+                        store(cam)
+                        finish()
+                    }
+                    authFail -> {
+                        info.text = "A câmera recusou a senha. Confira o usuário e a senha (às vezes é o código da etiqueta) e tente de novo."
+                        more.visibility = View.VISIBLE
+                    }
+                    else -> MaterialAlertDialogBuilder(this)
+                        .setTitle("Não consegui ver a imagem")
+                        .setMessage("Achei a câmera, mas ela não liberou o vídeo. Isso acontece quando:\n\n• o RTSP/ONVIF está desligado no app oficial dela;\n• é uma câmera 4G (com chip) ou com bateria/solar, que só funciona pela nuvem do app oficial.\n\nQuer salvar mesmo assim?")
+                        .setPositiveButton("Salvar assim mesmo") { _, _ -> store(cam); finish() }
+                        .setNegativeButton("Voltar", null)
+                        .show()
+                }
+            }
+        }.start()
+    }
+
+    private fun store(cam: Camera) {
+        val list = CameraStore.load(this)
         val idx = list.indexOfFirst { it.id == cam.id }
         if (idx >= 0) list[idx] = cam else list.add(cam)
         CameraStore.save(this, list)
-        finish()
     }
 
     private fun confirmDelete() {

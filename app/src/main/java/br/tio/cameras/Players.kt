@@ -27,7 +27,7 @@ object Players {
             }
 
             override fun onPlayerError(error: PlaybackException) {
-                onState("Sem imagem.\nConfira a senha e se o celular está no mesmo Wi-Fi da câmera.")
+                onState("Sem imagem.\nConfira se o celular está no mesmo Wi-Fi. Segure para editar.")
             }
         })
         player.prepare()
