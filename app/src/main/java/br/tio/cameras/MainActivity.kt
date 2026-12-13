@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         val list = CameraStore.load(this)
         findViewById<TextView>(R.id.sub).visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
         adapter.setItems(list)
+        Updater.check(this)
     }
 
     override fun onStop() {

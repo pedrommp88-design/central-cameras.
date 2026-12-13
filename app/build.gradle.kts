@@ -11,11 +11,28 @@ android {
         applicationId = "br.tio.cameras"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionCode = run
+        versionName = "v$run"
+    }
+
+    // Chave fixa: assim cada versão nova instala por cima da anterior.
+    val keyFile = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        if (keyFile != null) {
+            create("fixa") {
+                storeFile = file(keyFile)
+                storePassword = System.getenv("KEYSTORE_PASS")
+                keyAlias = "cameras"
+                keyPassword = System.getenv("KEYSTORE_PASS")
+            }
+        }
     }
 
     buildTypes {
+        debug {
+            if (keyFile != null) signingConfig = signingConfigs.getByName("fixa")
+        }
         release {
             isMinifyEnabled = false
         }

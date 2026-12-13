@@ -22,7 +22,20 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Preparar a chave fixa
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/cameras.jks"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/cameras.jks" >> "$GITHUB_ENV"
+          else
+            echo "::error::Falta o segredo KEYSTORE_B64"; exit 1
+          fi
+
       - name: Montar o app
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Renomear APK
