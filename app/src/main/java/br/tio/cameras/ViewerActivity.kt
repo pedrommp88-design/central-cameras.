@@ -1,6 +1,8 @@
 package br.tio.cameras
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
@@ -8,6 +10,8 @@ import android.view.WindowManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -23,6 +27,7 @@ class ViewerActivity : AppCompatActivity() {
     private var sound = false
     private var alarmOn = false
     private var controlsShown = true
+    private var talk: Talkback? = null
     private val io: ExecutorService = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,6 +70,8 @@ class ViewerActivity : AppCompatActivity() {
             }
         }
 
+        bindTalk()
+
         bindPad(R.id.up, 0f, 0.6f, 0f)
         bindPad(R.id.down, 0f, -0.6f, 0f)
         bindPad(R.id.left, -0.6f, 0f, 0f)
@@ -86,6 +93,38 @@ class ViewerActivity : AppCompatActivity() {
                 }
                 if (s != null) btnAlarm.visibility = View.VISIBLE
             }
+        }
+    }
+
+    /** Segurar o botão fala pela câmera; soltar para. */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun bindTalk() {
+        val btn = findViewById<TextView>(R.id.btnTalk)
+        btn.setOnTouchListener { v, e ->
+            val c = cam ?: return@setOnTouchListener false
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 7)
+                        Toast.makeText(this, "Permita o microfone e segure o botão de novo.", Toast.LENGTH_LONG).show()
+                        return@setOnTouchListener true
+                    }
+                    v.alpha = 0.7f
+                    btn.text = "Falando… solte para parar"
+                    player?.volume = 0f
+                    talk = Talkback(c) { msg ->
+                        runOnUiThread { Toast.makeText(this, msg, Toast.LENGTH_LONG).show() }
+                    }.also { it.start() }
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.alpha = 1f
+                    btn.text = "Segure para falar"
+                    talk?.stop()
+                    talk = null
+                    player?.volume = if (sound) 1f else 0f
+                }
+            }
+            true
         }
     }
 
@@ -114,6 +153,7 @@ class ViewerActivity : AppCompatActivity() {
         controlsShown = !controlsShown
         val vis = if (controlsShown) View.VISIBLE else View.GONE
         findViewById<View>(R.id.top).visibility = vis
+        findViewById<View>(R.id.btnTalk).visibility = vis
         if (session?.hasPtz == true) findViewById<View>(R.id.pad).visibility = vis
     }
 
@@ -133,6 +173,8 @@ class ViewerActivity : AppCompatActivity() {
 
     override fun onStop() {
         super.onStop()
+        talk?.stop()
+        talk = null
         findViewById<PlayerView>(R.id.player).player = null
         player?.release()
         player = null
