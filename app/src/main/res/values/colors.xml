@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B1B1F</color>
+    <color name="s1">#112428</color>
+    <color name="s2">#183238</color>
+    <color name="line">#2C525B</color>
+    <color name="ink">#ECF5F3</color>
+    <color name="mut">#8EABA7</color>
+    <color name="rec">#FF5B4D</color>
+    <color name="ice">#9FD6FF</color>
+    <color name="glass">#B30B1B1F</color>
+</resources>
