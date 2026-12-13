@@ -1,17 +1,22 @@
 package br.tio.cameras
 
+import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.PlayerView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import java.util.Calendar
+import java.io.File
+
+/** Última imagem de cada câmera, guardada quando ele sai da tela ao vivo. */
+fun snapFile(ctx: Context, id: String) = File(ctx.filesDir, "snap_$id.jpg")
 
 class MainActivity : AppCompatActivity() {
     private lateinit var adapter: CamAdapter
@@ -28,25 +33,21 @@ class MainActivity : AppCompatActivity() {
             onAdd = { startActivity(Intent(this, AddCameraActivity::class.java)) },
         )
         grid.adapter = adapter
+        findViewById<View>(R.id.btnAdd).setOnClickListener {
+            startActivity(Intent(this, AddCameraActivity::class.java))
+        }
     }
 
     override fun onStart() {
         super.onStart()
-        val h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        findViewById<TextView>(R.id.hello).text = when {
-            h < 12 -> "Bom dia"
-            h < 18 -> "Boa tarde"
-            else -> "Boa noite"
-        }
         val list = CameraStore.load(this)
-        findViewById<TextView>(R.id.sub).visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
+        findViewById<TextView>(R.id.sub).text = when (list.size) {
+            0 -> "Adicione a primeira câmera da casa"
+            1 -> "1 câmera · toque para ver ao vivo"
+            else -> "${list.size} câmeras · toque para ver ao vivo"
+        }
         adapter.setItems(list)
         Updater.check(this)
-    }
-
-    override fun onStop() {
-        super.onStop()
-        adapter.releaseAll()
     }
 }
 
@@ -56,15 +57,10 @@ class CamAdapter(
     private val onAdd: () -> Unit,
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private var items: List<Camera> = emptyList()
-    private val live = mutableSetOf<CamHolder>()
 
     fun setItems(list: List<Camera>) {
         items = list
         notifyDataSetChanged()
-    }
-
-    fun releaseAll() {
-        live.forEach { it.release() }
     }
 
     override fun getItemCount() = items.size + 1
@@ -79,20 +75,12 @@ class CamAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is CamHolder) {
             val cam = items[position]
-            live.add(holder)
             holder.bind(cam)
-            holder.itemView.setOnClickListener { onOpen(cam) }
-            holder.itemView.setOnLongClickListener { onEdit(cam); true }
+            holder.card.setOnClickListener { onOpen(cam) }
+            holder.card.setOnLongClickListener { onEdit(cam); true }
         } else if (holder is AddHolder) {
             holder.text.text = if (items.isEmpty()) "Adicionar a primeira câmera" else "Adicionar câmera"
             holder.itemView.findViewById<View>(R.id.slot).setOnClickListener { onAdd() }
-        }
-    }
-
-    override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
-        if (holder is CamHolder) {
-            holder.release()
-            live.remove(holder)
         }
     }
 }
@@ -102,26 +90,24 @@ class AddHolder(v: View) : RecyclerView.ViewHolder(v) {
 }
 
 class CamHolder(v: View) : RecyclerView.ViewHolder(v) {
-    private val playerView: PlayerView = v.findViewById(R.id.player)
-    private val status: TextView = v.findViewById(R.id.status)
+    val card: View = v.findViewById(R.id.card)
+    private val snap: ImageView = v.findViewById(R.id.snap)
     private val name: TextView = v.findViewById(R.id.name)
-    private var player: ExoPlayer? = null
+    private val whenText: TextView = v.findViewById(R.id.lastSeen)
 
     fun bind(cam: Camera) {
-        release()
         name.text = cam.nome
-        status.text = "Conectando…"
-        status.visibility = View.VISIBLE
-        player = Players.create(itemView.context, cam.rtspUrl()) { problem ->
-            if (problem == null) status.visibility = View.GONE
-            else { status.text = problem; status.visibility = View.VISIBLE }
+        card.contentDescription = "Ver ${cam.nome} ao vivo. Segure para editar."
+        val f = snapFile(itemView.context, cam.id)
+        if (f.exists()) {
+            val opts = BitmapFactory.Options().apply { inSampleSize = 2 }
+            snap.setImageBitmap(BitmapFactory.decodeFile(f.absolutePath, opts))
+            whenText.text = "Última imagem " + DateUtils.getRelativeTimeSpanString(
+                f.lastModified(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS,
+            ).toString().lowercase()
+        } else {
+            snap.setImageDrawable(null)
+            whenText.text = "Toque para ver ao vivo"
         }
-        playerView.player = player
-    }
-
-    fun release() {
-        playerView.player = null
-        player?.release()
-        player = null
     }
 }

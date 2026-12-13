@@ -20,23 +20,22 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+        <ImageView
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:background="@drawable/plus_box"
-            android:gravity="center"
-            android:text="+"
-            android:textColor="@color/ink"
-            android:textSize="30sp" />
+            android:importantForAccessibility="no"
+            android:padding="14dp"
+            android:src="@drawable/ic_plus" />
 
         <TextView
             android:id="@+id/addText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:fontFamily="sans-serif-medium"
             android:text="Adicionar câmera"
             android:textColor="@color/mut"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textSize="16sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

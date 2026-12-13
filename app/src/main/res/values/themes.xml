@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Cameras" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/rec</item>
+        <item name="colorPrimary">@color/ice</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorSecondary">@color/ice</item>
         <item name="colorSurface">@color/s1</item>

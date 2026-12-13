@@ -45,7 +45,7 @@
             android:name=".ViewerActivity"
             android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-            android:screenOrientation="sensor"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.Cameras.Full" />
     </application>
 </manifest>

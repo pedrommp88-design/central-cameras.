@@ -1,178 +1,308 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:background="#000000"
+    android:orientation="vertical">
 
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/player"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:resize_mode="fit"
-        app:shutter_background_color="#000000"
-        app:use_controller="false" />
-
-    <TextView
-        android:id="@+id/status"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="Conectando…"
-        android:textColor="@color/mut"
-        android:textSize="16sp" />
+        android:paddingHorizontal="8dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp">
 
-    <LinearLayout
-        android:id="@+id/top"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="14dp">
-
-        <TextView
+        <ImageButton
             android:id="@+id/back"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:background="@drawable/tag"
-            android:gravity="center"
-            android:text="←"
-            android:textColor="@color/ink"
-            android:textSize="22sp" />
-
-        <TextView
-            android:id="@+id/name"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/ink"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btnSound"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:background="@drawable/tag"
-            android:gravity="center"
-            android:paddingHorizontal="14dp"
-            android:text="Ouvir: não"
-            android:textColor="@color/ink"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/btnAlarm"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/tag"
-            android:gravity="center"
-            android:paddingHorizontal="14dp"
-            android:text="Alarme"
-            android:textColor="@color/rec"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/btnTalk"
-        android:layout_width="wrap_content"
-        android:layout_height="64dp"
-        android:layout_gravity="bottom|start"
-        android:layout_margin="18dp"
-        android:background="@drawable/talk"
-        android:gravity="center"
-        android:paddingHorizontal="22dp"
-        android:text="Segure para falar"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/ptzMsg"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="84dp"
-        android:background="@drawable/tag"
-        android:paddingHorizontal="14dp"
-        android:paddingVertical="8dp"
-        android:text="Verificando se a câmera gira…"
-        android:textColor="@color/mut"
-        android:textSize="14sp" />
-
-    <LinearLayout
-        android:id="@+id/pad"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="18dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:visibility="gone">
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Voltar"
+            android:src="@drawable/ic_back"
+            android:tint="@color/ink" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="14dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/zin"
-                style="@style/PadKey"
-                android:text="+" />
-
-            <TextView
-                android:id="@+id/zout"
-                style="@style/PadKey"
-                android:layout_marginTop="8dp"
-                android:text="−" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_gravity="center"
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/up"
-                style="@style/PadKey"
-                android:text="▲" />
+                android:id="@+id/name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/ink"
+                android:textSize="17sp" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginVertical="4dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/left"
-                    style="@style/PadKey"
-                    android:text="◀" />
-
                 <View
-                    android:layout_width="60dp"
-                    android:layout_height="60dp" />
+                    android:id="@+id/liveDot"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginEnd="5dp"
+                    android:background="@drawable/live_dot"
+                    android:visibility="gone" />
 
                 <TextView
-                    android:id="@+id/right"
-                    style="@style/PadKey"
-                    android:text="▶" />
+                    android:id="@+id/liveText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Conectando…"
+                    android:textColor="@color/mut"
+                    android:textSize="12sp" />
             </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/video"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@color/s1">
+
+        <androidx.media3.ui.PlayerView
+            android:id="@+id/player"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:resize_mode="fit"
+            app:shutter_background_color="@color/s1"
+            app:surface_type="texture_view"
+            app:use_controller="false" />
+
+        <ProgressBar
+            android:id="@+id/spinner"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/ink" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:textColor="@color/mut2"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/alarmBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            android:background="@drawable/badge_red"
+            android:fontFamily="sans-serif-medium"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="5dp"
+            android:text="Sirene tocando"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="12dp"
+            android:fontFeatureSettings="tnum"
+            android:textColor="#CCFFFFFF"
+            android:textSize="12sp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:text="Abrindo a câmera ao vivo…"
+        android:textColor="@color/mut"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="28dp"
+        android:paddingTop="22dp">
+
+        <LinearLayout
+            android:id="@+id/btnListen"
+            style="@style/RoundAction">
+
+            <ImageView
+                android:id="@+id/icListen"
+                style="@style/RoundIcon"
+                android:src="@drawable/ic_speaker" />
 
             <TextView
-                android:id="@+id/down"
-                style="@style/PadKey"
-                android:text="▼" />
+                android:id="@+id/lbListen"
+                style="@style/RoundLabel"
+                android:text="Ouvir" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMove"
+            style="@style/RoundAction">
+
+            <ImageView
+                android:id="@+id/icMove"
+                style="@style/RoundIcon"
+                android:src="@drawable/ic_move" />
+
+            <TextView
+                style="@style/RoundLabel"
+                android:text="Girar" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnAlarm"
+            style="@style/RoundAction">
+
+            <ImageView
+                android:id="@+id/icAlarm"
+                style="@style/RoundIcon"
+                android:src="@drawable/ic_siren" />
+
+            <TextView
+                android:id="@+id/lbAlarm"
+                style="@style/RoundLabel"
+                android:text="Sirene" />
         </LinearLayout>
     </LinearLayout>
-</FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/pad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="164dp"
+                android:layout_height="164dp"
+                android:background="@drawable/joy">
+
+                <ImageButton
+                    android:id="@+id/up"
+                    style="@style/PadKey"
+                    android:layout_gravity="top|center_horizontal"
+                    android:contentDescription="Girar para cima"
+                    android:src="@drawable/ic_chev_up" />
+
+                <ImageButton
+                    android:id="@+id/down"
+                    style="@style/PadKey"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:contentDescription="Girar para baixo"
+                    android:src="@drawable/ic_chev_down" />
+
+                <ImageButton
+                    android:id="@+id/left"
+                    style="@style/PadKey"
+                    android:layout_gravity="start|center_vertical"
+                    android:contentDescription="Girar para a esquerda"
+                    android:src="@drawable/ic_chev_left" />
+
+                <ImageButton
+                    android:id="@+id/right"
+                    style="@style/PadKey"
+                    android:layout_gravity="end|center_vertical"
+                    android:contentDescription="Girar para a direita"
+                    android:src="@drawable/ic_chev_right" />
+
+                <View
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/joy_center" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="52dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="22dp"
+                android:background="@drawable/pill"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/zin"
+                    android:layout_width="52dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="Aproximar"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="@color/ink"
+                    android:textSize="24sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/s2" />
+
+                <TextView
+                    android:id="@+id/zout"
+                    android:layout_width="52dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="Afastar"
+                    android:gravity="center"
+                    android:text="−"
+                    android:textColor="@color/ink"
+                    android:textSize="24sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
+
+        <FrameLayout
+            android:id="@+id/btnTalk"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="@drawable/round_blue"
+            android:clickable="true"
+            android:contentDescription="Segure para falar pela câmera"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_mic" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/lbTalk"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Segure para falar"
+            android:textColor="@color/mut2"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

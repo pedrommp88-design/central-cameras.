@@ -30,7 +30,7 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/cameras.jks"
             echo "KEYSTORE_FILE=$RUNNER_TEMP/cameras.jks" >> "$GITHUB_ENV"
           else
-            echo "::error::Falta o segredo KEYSTORE_B64"; exit 1
+            echo "::warning::Sem chave fixa ainda: usando chave temporária"
           fi
 
       - name: Montar o app
