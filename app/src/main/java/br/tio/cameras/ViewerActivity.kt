@@ -1,19 +1,29 @@
 package br.tio.cameras
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 class ViewerActivity : AppCompatActivity() {
     private var player: ExoPlayer? = null
     private var cam: Camera? = null
+    private var session: Onvif.Session? = null
+    private var sound = false
+    private var alarmOn = false
+    private var controlsShown = true
+    private val io: ExecutorService = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,10 +34,87 @@ class ViewerActivity : AppCompatActivity() {
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
         val id = intent.getStringExtra("id")
-        cam = CameraStore.load(this).firstOrNull { it.id == id }
-        if (cam == null) { finish(); return }
-        findViewById<TextView>(R.id.name).text = cam!!.nome
-        findViewById<View>(android.R.id.content).setOnClickListener { finish() }
+        val c = CameraStore.load(this).firstOrNull { it.id == id }
+        if (c == null) { finish(); return }
+        cam = c
+        findViewById<TextView>(R.id.name).text = c.nome
+        findViewById<View>(R.id.back).setOnClickListener { finish() }
+        findViewById<View>(R.id.root).setOnClickListener { toggleControls() }
+
+        val btnSound = findViewById<TextView>(R.id.btnSound)
+        btnSound.setOnClickListener {
+            sound = !sound
+            player?.volume = if (sound) 1f else 0f
+            btnSound.text = if (sound) "Ouvir: sim" else "Ouvir: não"
+        }
+
+        val btnAlarm = findViewById<TextView>(R.id.btnAlarm)
+        btnAlarm.setOnClickListener {
+            val s = session ?: return@setOnClickListener
+            val want = !alarmOn
+            io.execute {
+                val ok = Onvif.alarm(s, c.usuario, c.senha, want)
+                runOnUiThread {
+                    if (ok) {
+                        alarmOn = want
+                        btnAlarm.text = if (alarmOn) "Desligar alarme" else "Alarme"
+                    } else {
+                        Toast.makeText(this, "Esta câmera não liberou o alarme para apps de fora.", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+
+        bindPad(R.id.up, 0f, 0.6f, 0f)
+        bindPad(R.id.down, 0f, -0.6f, 0f)
+        bindPad(R.id.left, -0.6f, 0f, 0f)
+        bindPad(R.id.right, 0.6f, 0f, 0f)
+        bindPad(R.id.zin, 0f, 0f, 0.6f)
+        bindPad(R.id.zout, 0f, 0f, -0.6f)
+
+        io.execute {
+            val s = Onvif.session(c.ip, c.usuario, c.senha)
+            runOnUiThread {
+                session = s
+                val msg = findViewById<TextView>(R.id.ptzMsg)
+                if (s != null && s.hasPtz) {
+                    findViewById<View>(R.id.pad).visibility = View.VISIBLE
+                    msg.visibility = View.GONE
+                } else {
+                    msg.text = if (s == null) "Esta câmera não aceita comandos de fora (só vídeo)." else "Esta câmera não gira."
+                    msg.postDelayed({ msg.visibility = View.GONE }, 4000)
+                }
+                if (s != null) btnAlarm.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    /** Segurar o botão gira; soltar para. */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun bindPad(id: Int, x: Float, y: Float, z: Float) {
+        findViewById<View>(id).setOnTouchListener { v, e ->
+            val s = session
+            val c = cam
+            if (s == null || c == null) return@setOnTouchListener false
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    v.alpha = 0.6f
+                    io.execute { Onvif.move(s, c.usuario, c.senha, x, y, z) }
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    v.alpha = 1f
+                    io.execute { Onvif.stop(s, c.usuario, c.senha) }
+                }
+            }
+            true
+        }
+    }
+
+    private fun toggleControls() {
+        controlsShown = !controlsShown
+        val vis = if (controlsShown) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.top).visibility = vis
+        if (session?.hasPtz == true) findViewById<View>(R.id.pad).visibility = vis
     }
 
     override fun onStart() {
@@ -40,6 +127,7 @@ class ViewerActivity : AppCompatActivity() {
             if (problem == null) status.visibility = View.GONE
             else { status.text = problem; status.visibility = View.VISIBLE }
         }
+        player?.volume = if (sound) 1f else 0f
         findViewById<PlayerView>(R.id.player).player = player
     }
 
@@ -48,5 +136,13 @@ class ViewerActivity : AppCompatActivity() {
         findViewById<PlayerView>(R.id.player).player = null
         player?.release()
         player = null
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        val s = session
+        val c = cam
+        if (alarmOn && s != null && c != null) io.execute { Onvif.alarm(s, c.usuario, c.senha, false) }
+        io.shutdown()
     }
 }

@@ -104,7 +104,7 @@ object Onvif {
         null
     }
 
-    private fun soap(url: String, body: String, user: String, pass: String): String? {
+    fun soap(url: String, body: String, user: String, pass: String): String? {
         val open = "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\">"
         return post(url, "$open${security(user, pass)}<s:Body>$body</s:Body></s:Envelope>")
             ?: post(url, "$open<s:Body>$body</s:Body></s:Envelope>")
@@ -130,5 +130,49 @@ object Onvif {
             return Pair(m.groupValues[2].ifBlank { "/" }, m.groupValues[1].ifBlank { "554" })
         }
         return null
+    }
+
+    data class Session(val device: String, val media: String, val ptz: String, val token: String, val hasPtz: Boolean)
+
+    private fun endpoints(ip: String) = listOf("", ":8899", ":8000", ":2020", ":5000", ":8080")
+        .map { "http://$ip$it/onvif/device_service" }
+
+    /** Conecta no ONVIF da câmera e descobre onde ficam vídeo, PTZ e alarme. */
+    fun session(ip: String, user: String, pass: String): Session? {
+        for (ep in endpoints(ip)) {
+            val caps = soap(ep, "<GetCapabilities xmlns=\"http://www.onvif.org/ver10/device/wsdl\"><Category>All</Category></GetCapabilities>", user, pass)
+                ?: continue
+            fun addr(tag: String) = Regex("<[^>/]*:?$tag>\\s*<[^>]*XAddr>([^<]+)<").find(caps)?.groupValues?.get(1)?.trim()
+            val media = addr("Media") ?: ep
+            val ptz = addr("PTZ")
+            val device = addr("Device") ?: ep
+            val prof = soap(media, "<GetProfiles xmlns=\"http://www.onvif.org/ver10/media/wsdl\"/>", user, pass) ?: continue
+            val token = Regex("Profiles[^>]*token=\"([^\"]+)\"").find(prof)?.groupValues?.get(1) ?: continue
+            return Session(device, media, ptz ?: media, token, ptz != null || prof.contains("PTZConfiguration"))
+        }
+        return null
+    }
+
+    /** Gira a câmera: x = esquerda(-1)/direita(1), y = baixo(-1)/cima(1), z = zoom. */
+    fun move(s: Session, user: String, pass: String, x: Float, y: Float, z: Float): Boolean {
+        val body = "<ContinuousMove xmlns=\"http://www.onvif.org/ver20/ptz/wsdl\"><ProfileToken>${xmlEsc(s.token)}</ProfileToken>" +
+            "<Velocity><PanTilt xmlns=\"http://www.onvif.org/ver10/schema\" x=\"$x\" y=\"$y\"/>" +
+            "<Zoom xmlns=\"http://www.onvif.org/ver10/schema\" x=\"$z\"/></Velocity></ContinuousMove>"
+        return soap(s.ptz, body, user, pass) != null
+    }
+
+    fun stop(s: Session, user: String, pass: String): Boolean {
+        val body = "<Stop xmlns=\"http://www.onvif.org/ver20/ptz/wsdl\"><ProfileToken>${xmlEsc(s.token)}</ProfileToken>" +
+            "<PanTilt>true</PanTilt><Zoom>true</Zoom></Stop>"
+        return soap(s.ptz, body, user, pass) != null
+    }
+
+    /** Liga/desliga a saída de alarme (sirene/luz) quando a câmera tem. */
+    fun alarm(s: Session, user: String, pass: String, on: Boolean): Boolean {
+        val outs = soap(s.device, "<GetRelayOutputs xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/>", user, pass) ?: return false
+        val token = Regex("RelayOutputs[^>]*token=\"([^\"]+)\"").find(outs)?.groupValues?.get(1) ?: return false
+        val body = "<SetRelayOutputState xmlns=\"http://www.onvif.org/ver10/device/wsdl\"><RelayOutputToken>${xmlEsc(token)}</RelayOutputToken>" +
+            "<LogicalState>${if (on) "active" else "inactive"}</LogicalState></SetRelayOutputState>"
+        return soap(s.device, body, user, pass) != null
     }
 }
