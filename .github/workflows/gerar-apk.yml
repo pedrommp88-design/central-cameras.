@@ -2,6 +2,11 @@ name: Gerar APK
 
 on:
   push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +41,7 @@ jobs:
       - name: Montar o app
         env:
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --stacktrace
 
       - name: Renomear APK
         run: cp app/build/outputs/apk/debug/app-debug.apk cameras-do-tio.apk
@@ -45,6 +50,16 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: Câmeras do Tio - versão ${{ github.run_number }}
-          body: Baixe o arquivo cameras-do-tio.apk abaixo no celular Android e toque nele para instalar.
+          name: LumeCam - versão ${{ github.run_number }}
+          body: |
+            **LumeCam para Android 8 ou superior** · APK de depuração
+
+            Baixe **cameras-do-tio.apk**. O ícone aparece como LumeCam. A versão antiga Câmeras (até v5) pode ficar instalada. O novo aplicativo usa armazenamento separado e precisa de um novo cadastro das câmeras. Mantenha o antigo até verificar o vídeo no novo.
+
+            - 14 perfis, incluindo Reolink, Axis e Amcrest. A compatibilidade varia por modelo e firmware.
+            - Toque na estrela para favoritar ou editar. Deslize a barra de filtros para ordenar ou ocultar prévias.
+            - No menu ⋮ do vídeo, troque de câmera, ajuste o enquadramento, reconecte ou programe o fechamento.
+            - A opção de vídeo leve depende da disponibilidade do fluxo secundário.
+
+            Use somente equipamentos autorizados. [Relatar compatibilidade](https://github.com/pedrommp88-design/central-cameras./issues/new?template=device.yml)
           files: cameras-do-tio.apk

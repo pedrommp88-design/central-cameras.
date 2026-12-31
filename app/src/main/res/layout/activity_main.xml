@@ -19,15 +19,15 @@
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="-0.02"
-            android:text="Casa"
+            android:text="LumeCam"
             android:textColor="@color/ink"
             android:textSize="30sp"
             android:textStyle="bold" />
 
         <ImageButton
             android:id="@+id/btnAdd"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/round_btn"
             android:contentDescription="Adicionar câmera"
             android:src="@drawable/ic_plus"

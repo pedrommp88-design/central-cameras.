@@ -8,19 +8,34 @@ import org.json.JSONObject
 /** "Automático" descobre sozinho; as outras já sabem o caminho do vídeo. */
 val MARCAS = listOf(
     "Automático", "Intelbras", "Hikvision", "Dahua", "Imou", "Tapo", "Ezviz", "Yoosee",
-    "V380", "iCSee / XMEye", "CamHi", "Giga", "Outra",
+    "V380", "iCSee / XMEye", "CamHi", "Giga", "Reolink", "Axis", "Amcrest", "Outra",
 )
 
 /** Caminho RTSP conhecido de cada marca. {u}=usuário, {p}=senha, {c}=canal. */
 fun brandPath(marca: String): String? = when (marca) {
-    "Intelbras", "Dahua", "Imou", "Giga" -> "/cam/realmonitor?channel={c}&subtype=0"
+    "Intelbras", "Dahua", "Imou", "Giga", "Amcrest" -> "/cam/realmonitor?channel={c}&subtype=0"
     "Hikvision" -> "/Streaming/Channels/{c}01"
     "Tapo" -> "/stream1"
     "Ezviz" -> "/h264/ch1/main/av_stream"
     "Yoosee" -> "/onvif1"
     "V380" -> "/live/ch00_0"
     "iCSee / XMEye" -> "/user={u}&password={p}&channel={c}&stream=0.sdp"
+    "Reolink" -> "/Preview_{cc}_main"
+    "Axis" -> "/axis-media/media.amp"
     "CamHi" -> "/11"
+    else -> null
+}
+
+fun channelCode(channel: String): String = (channel.toIntOrNull()?.takeIf { it > 0 } ?: 1).toString().padStart(2, '0')
+
+fun validCameraPort(raw: String): Boolean = raw.toIntOrNull()?.let { it in 1..65535 } == true
+
+/** Optional secondary video. The saved original path is never overwritten. */
+fun lightStream(brand: String): String? = when (brand) {
+    "Tapo" -> "/stream2"
+    "Reolink" -> "/Preview_{cc}_sub"
+    "Amcrest", "Intelbras", "Dahua", "Imou", "Giga" -> "/cam/realmonitor?channel={c}&subtype=1"
+    "Hikvision" -> "/Streaming/Channels/{c}02"
     else -> null
 }
 
@@ -40,6 +55,7 @@ data class Camera(
     fun fill(template: String): String = template
         .replace("{u}", Uri.encode(usuario))
         .replace("{p}", Uri.encode(senha))
+        .replace("{cc}", channelCode(canal))
         .replace("{c}", canal.ifBlank { "1" })
 
     fun rtspUrl(): String {
@@ -115,6 +131,9 @@ fun parseQr(t: String): QrInfo {
 fun guessBrand(text: String): String? {
     val u = text.uppercase()
     return when {
+        "REOLINK" in u -> "Reolink"
+        "AMCREST" in u -> "Amcrest"
+        "AXIS" in u -> "Axis"
         "HIK" in u -> "Hikvision"
         "EZVIZ" in u -> "Ezviz"
         "IMOU" in u -> "Imou"

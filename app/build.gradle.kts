@@ -8,7 +8,8 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "br.tio.cameras"
+        // Install next to the older builds signed with temporary keys.
+        applicationId = "br.tio.cameras.lumecam"
         minSdk = 26
         targetSdk = 34
         val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
