@@ -234,9 +234,39 @@ function menu(show){
   $('menu').setAttribute('aria-expanded',String(show))
   $('menu').querySelector('use').setAttribute('href',show?'#i4':'#i3')
 }
-$('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
+const nav=$('nav'), menuButton=$('menu'), menuControls=menuButton.parentElement
+const mobileMenu=matchMedia('(max-width:980px)')
+let lastMenuFocus=null
+function inMenu(el){return menuButton.contains(el)||nav.contains(el)}
+function syncMenuLayout(){
+  // CSS can hide the active link or button before the media-query event.
+  // Recover focus only if it was in this menu and has fallen back to body.
+  const activeElement=document.activeElement
+  const focused=activeElement===document.body&&document.hasFocus()?lastMenuFocus:activeElement
+  const navFocused=nav.contains(focused)
+  menu(false)
+  // Match the visual reading order in the DOM. The mobile links follow
+  // their disclosure button; the original desktop order is preserved.
+  if(mobileMenu.matches){
+    if(menuControls.nextElementSibling!==nav)menuControls.after(nav)
+    if(navFocused)menuButton.focus()
+  }else{
+    if(nav.nextElementSibling!==menuControls)menuControls.before(nav)
+    if(navFocused)focused.focus()
+    else if(focused===menuButton)nav.querySelector('a').focus()
+  }
+}
+document.addEventListener('pointerdown',e=>{if(!inMenu(e.target))lastMenuFocus=null})
+document.addEventListener('focusin',e=>{
+  if(inMenu(e.target))lastMenuFocus=e.target
+  else if(e.target!==document.body)lastMenuFocus=null
+  if(nav.classList.contains('open')&&!inMenu(e.target))menu(false)
+})
+mobileMenu.addEventListener('change',syncMenuLayout)
+syncMenuLayout()
+menuButton.onclick=()=>menu(!nav.classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);menuButton.focus()}})
 all('.steps button').forEach((b,i)=>b.onclick=()=>{
   all('.steps button').forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)))
   all('.screen').forEach((el,n)=>el.hidden=n!==i)
