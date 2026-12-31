@@ -16,6 +16,10 @@ import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.FrameLayout
+import android.view.Gravity
+import androidx.media3.ui.AspectRatioFrameLayout
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -33,6 +37,11 @@ class ViewerActivity : AppCompatActivity() {
     private var session: Onvif.Session? = null
     private var sessionChecked = false
     private var live = false
+    private var light = false
+    private var zoom = false
+    private var generation = 0
+    private var timerActive = false
+    private val closeViewer = Runnable { timerActive = false; finish() }
     private var listening = false
     private var alarmOn = false
     private var padOpen = false
@@ -61,10 +70,28 @@ class ViewerActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.name).text = c.nome
         findViewById<View>(R.id.back).setOnClickListener { finish() }
 
+        val frame = findViewById<View>(R.id.back).parent as FrameLayout
+        val side = (48 * resources.displayMetrics.density).toInt()
+        val title = findViewById<TextView>(R.id.name)
+        title.maxLines = 1
+        title.ellipsize = android.text.TextUtils.TruncateAt.END
+        title.maxWidth = (resources.displayMetrics.widthPixels - 3 * side).coerceAtLeast(side)
+        val menu = TextView(this).apply {
+            text = "⋮"
+            textSize = 30f
+            gravity = Gravity.CENTER
+            setTextColor(android.graphics.Color.WHITE)
+            isFocusable = true
+            contentDescription = "Opções de vídeo e temporizador"
+            setOnClickListener { videoOptions(c) }
+        }
+        frame.addView(menu, FrameLayout.LayoutParams(side,side,Gravity.END or Gravity.CENTER_VERTICAL))
+        findViewById<View>(R.id.status).setOnClickListener { reconnect(c) }
+
         // Vídeo sempre em 16:9 na largura da tela.
         val video = findViewById<View>(R.id.video)
         video.post {
-            video.layoutParams = video.layoutParams.apply { height = video.width * 9 / 16 }
+            video.layoutParams = video.layoutParams.apply { height = minOf(video.width * 9 / 16, (resources.displayMetrics.heightPixels * 0.39f).toInt()) }
         }
 
         findViewById<View>(R.id.btnListen).setOnClickListener {
@@ -137,16 +164,16 @@ class ViewerActivity : AppCompatActivity() {
         findViewById<ProgressBar>(R.id.spinner).visibility = if (on || problem != null) View.GONE else View.VISIBLE
         val status = findViewById<TextView>(R.id.status)
         status.visibility = if (problem != null) View.VISIBLE else View.GONE
-        status.text = problem ?: ""
+        status.text = if (problem != null) "Sem imagem. Confira o Wi-Fi e toque para tentar de novo." else ""
         findViewById<View>(R.id.liveDot).visibility = if (on) View.VISIBLE else View.GONE
         val lt = findViewById<TextView>(R.id.liveText)
         lt.text = when {
-            on -> "Ao vivo"
+            on -> if (light) "Ao vivo · Leve" else "Ao vivo"
             problem != null -> "Sem imagem"
             else -> "Conectando…"
         }
         lt.setTextColor(color(if (on) R.color.rec else R.color.mut))
-        if (!padOpen && talk == null) hint(defaultHint())
+        if (!padOpen && talk == null) hint(if (problem != null) "Abra ⋮ para ajustar o vídeo" else defaultHint())
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -206,20 +233,82 @@ class ViewerActivity : AppCompatActivity() {
         }
     }
 
+    private fun videoOptions(c: Camera) {
+        val choices = mutableListOf<String>()
+        val actions = mutableListOf<() -> Unit>()
+        fun option(name: String, action: () -> Unit) { choices.add(name); actions.add(action) }
+        option("Reconectar vídeo") { reconnect(c) }
+        if (lightStream(c.marca) != null) {
+            option(if (light) "Voltar ao vídeo original" else "Tentar vídeo leve (se disponível)") {
+                light = !light
+                reconnect(c)
+            }
+        }
+        option(if (zoom) "Mostrar imagem inteira" else "Preencher quadro (pode cortar as bordas)") {
+            zoom = !zoom
+            findViewById<PlayerView>(R.id.player).resizeMode = if (zoom)
+                AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT
+        }
+        option(if (timerActive) "Alterar ou cancelar temporizador" else "Fechar vídeo após…") {
+            val minutes = intArrayOf(5, 15, 30, 60, 0)
+            MaterialAlertDialogBuilder(this).setTitle("Voltar à lista de câmeras")
+                .setItems(arrayOf("5 minutos", "15 minutos", "30 minutos", "1 hora", "Sem temporizador")) { _, i ->
+                    ui.removeCallbacks(closeViewer)
+                    val m = minutes[i]
+                    timerActive = m > 0
+                    if (timerActive) ui.postDelayed(closeViewer, m * 60_000L)
+                    Toast.makeText(this, if (timerActive) "O vídeo fechará em $m min" else "Temporizador desligado", Toast.LENGTH_SHORT).show()
+                }.show()
+        }
+        val others = CameraStore.load(this).filter { it.id != c.id }
+        if (others.isNotEmpty() && !alarmOn) option("Trocar de câmera") {
+            MaterialAlertDialogBuilder(this).setTitle("Abrir outra câmera")
+                .setItems(others.map { it.nome + " · " + it.marca }.toTypedArray()) { _, index ->
+                    startActivity(android.content.Intent(this, ViewerActivity::class.java).putExtra("id", others[index].id))
+                    finish()
+                }.show()
+        }
+        MaterialAlertDialogBuilder(this).setTitle(c.nome)
+            .setItems(choices.toTypedArray()) { _, i -> actions[i]() }
+            .setNegativeButton("Voltar", null).show()
+    }
+
+    private fun reconnect(c: Camera) {
+        val token = ++generation
+        val view = findViewById<PlayerView>(R.id.player)
+        view.player = null
+        player?.release()
+        player = null
+        setLive(false, null)
+        val alternate = if (light) lightStream(c.marca) else null
+        val source = if (alternate != null) c.copy(path = alternate) else c
+        player = Players.create(this, source.rtspUrl()) { problem ->
+            if (token == generation) {
+                if (problem != null && light) {
+                    light = false
+                    ui.post {
+                        if (token == generation && !isFinishing && !isDestroyed) {
+                            Toast.makeText(this,"Vídeo leve indisponível. Voltando ao original.",Toast.LENGTH_SHORT).show()
+                            reconnect(c)
+                        }
+                    }
+                } else setLive(problem == null, problem)
+            }
+        }
+        player?.volume = if (listening && talk == null) 1f else 0f
+        view.player = player
+    }
+
     override fun onStart() {
         super.onStart()
         val c = cam ?: return
-        setLive(false, null)
-        player = Players.create(this, c.rtspUrl()) { problem ->
-            if (problem == null) setLive(true, null) else setLive(false, problem)
-        }
-        player?.volume = if (listening) 1f else 0f
-        findViewById<PlayerView>(R.id.player).player = player
+        reconnect(c)
         ui.post(tick)
     }
 
     override fun onStop() {
         super.onStop()
+        generation++
         ui.removeCallbacks(tick)
         talk?.stop()
         talk = null
@@ -232,7 +321,7 @@ class ViewerActivity : AppCompatActivity() {
     /** Guarda a última imagem para mostrar na tela inicial. */
     private fun saveSnapshot() {
         val c = cam ?: return
-        if (!live) return
+        if (!live || getSharedPreferences("display", MODE_PRIVATE).getBoolean("private", false)) return
         val tv = findViewById<PlayerView>(R.id.player).videoSurfaceView as? TextureView ?: return
         val bmp: Bitmap = tv.bitmap ?: return
         try {
@@ -241,6 +330,7 @@ class ViewerActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        ui.removeCallbacks(closeViewer)
         super.onDestroy()
         val s = session
         val c = cam
