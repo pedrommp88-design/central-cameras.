@@ -2,9 +2,20 @@
 
 **[Abrir demonstração / Open demo](https://pedrommp88-design.github.io/central-cameras./)** · [English demo](https://pedrommp88-design.github.io/central-cameras./?lang=en) · [Testar uma câmera / Report a device](https://github.com/pedrommp88-design/central-cameras./issues/new?template=device.yml)
 
-LumeCam é o site do app Android Câmeras do Tio. A demonstração usa imagens ilustrativas. O app reproduz câmeras compatíveis na rede local.
+LumeCam é a nova edição do Câmeras do Tio para Android. O app reproduz câmeras compatíveis na rede local. O site usa imagens ilustrativas.
 
-LumeCam is the website for Câmeras do Tio, an Android viewer for local cameras. The website uses demo images. Device compatibility depends on model and firmware.
+LumeCam is the new Android edition of Câmeras do Tio, a viewer for local cameras. The website uses demo images. Device compatibility depends on model and firmware.
+
+## Instalação e controles / Installation and controls
+
+**Mantenha a v5 instalada.** A versão antiga foi assinada com uma chave temporária. LumeCam usa um identificador de aplicativo diferente. Cadastre as câmeras novamente e teste o vídeo. Fotos e configurações antigas não são importadas.
+
+- Deslize a barra abaixo do título para buscar por nome ou marca, filtrar favoritas, ordenar ou ocultar prévias. A opção de ocultar interrompe novas capturas automáticas e preserva as miniaturas antigas no armazenamento local.
+- Toque na estrela do cartão para editar ou favoritar. Segurar o cartão também abre a edição.
+- Abra **⋮** no vídeo para reconectar, preencher o quadro, trocar de câmera ou voltar à lista após 5, 15, 30 ou 60 minutos. Desligue a sirene antes de trocar de câmera.
+- O vídeo leve é opcional em oito perfis. Se o reprodutor indicar erro, o app volta ao vídeo original. Toque no aviso de falha para tentar de novo.
+
+**Keep v5 installed.** LumeCam installs separately because the previous build used a temporary signing key. Add cameras again and verify playback. Earlier settings are not imported. Swipe the list toolbar for search, favorites, sorting and preview privacy. Use the star for editing and the viewer menu for manual reconnect, framing, stream choice, camera switching and sleep timer.
 
 ## Primeira contribuição / First contribution
 
@@ -49,7 +60,7 @@ flowchart TD
 
 **A câmera não apareceu?** Verifique ONVIF ou RTSP no aplicativo do fabricante. Na Tapo, procure Configurações → Avançado → Conta da câmera. Em **Opções avançadas**, você também pode informar o IP local. O app foi pensado para uso na rede local.
 
-Existem perfis para Intelbras, Hikvision, Dahua, Imou, Tapo, Ezviz, Yoosee e outras marcas. Um perfil indica um caminho de vídeo conhecido. A compatibilidade precisa ser verificada por modelo. Fala e controles de movimento também dependem do equipamento.
+Existem 14 perfis de marca, incluindo Reolink, Axis, Amcrest, Intelbras, Hikvision, Dahua, Imou, Tapo, Ezviz e Yoosee. Um perfil indica um caminho de vídeo conhecido. A compatibilidade precisa ser verificada por modelo. Fala e controles de movimento também dependem do equipamento.
 
 ## English quick start
 
