@@ -148,13 +148,39 @@ class AddCameraActivity : AppCompatActivity() {
             canal = canal.text?.toString()?.trim().orEmpty().ifBlank { "1" },
             serial = serial.text?.toString()?.trim().orEmpty(),
         )
+        if (!validCameraPort(cam.porta)) {
+            more.visibility = View.VISIBLE
+            porta.error = "Use uma porta entre 1 e 65535"
+            porta.requestFocus()
+            return
+        }
+        if (cam.canal.toIntOrNull()?.let { it > 0 } != true) {
+            more.visibility = View.VISIBLE
+            canal.error = "Informe um número de canal positivo"
+            canal.requestFocus()
+            return
+        }
+        val old = editing
+        if (old != null && old.copy(nome = cam.nome, path = "") == cam) {
+            // A name change should work even when the camera is offline.
+            store(old.copy(nome = cam.nome))
+            finish()
+            return
+        }
+        if (old != null && old.ip == cam.ip && old.marca == cam.marca && old.canal == cam.canal) {
+            cam.path = old.path
+        }
         saving = true
         val btn = findViewById<MaterialButton>(R.id.btnSave)
         btn.isEnabled = false
         btn.text = "Conectando…"
         Thread {
-            val (res, authFail) = Detect.run(cam, xaddr) { step -> runOnUiThread { info.text = step } }
+            val result = runCatching {
+                Detect.run(cam, xaddr) { step -> runOnUiThread { if (!isDestroyed) info.text = step } }
+            }
+            val (res, authFail) = result.getOrNull() ?: Pair(null, false)
             runOnUiThread {
+                if (isDestroyed || isFinishing) return@runOnUiThread
                 saving = false
                 btn.isEnabled = true
                 btn.text = "Salvar câmera"
@@ -191,9 +217,11 @@ class AddCameraActivity : AppCompatActivity() {
         val c = editing ?: return
         MaterialAlertDialogBuilder(this)
             .setTitle("Remover ${c.nome}?")
-            .setMessage("A câmera sai do app. Você pode adicionar de novo depois.")
+            .setMessage("A câmera e a última miniatura local serão removidas. Você pode cadastrar a câmera novamente.")
             .setPositiveButton("Remover") { _, _ ->
                 CameraStore.save(this, CameraStore.load(this).filter { it.id != c.id })
+                getSharedPreferences("display", MODE_PRIVATE).edit().remove("fav_" + c.id).apply()
+                snapFile(this, c.id).delete()
                 finish()
             }
             .setNegativeButton("Cancelar", null)
