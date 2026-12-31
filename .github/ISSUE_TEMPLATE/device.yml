@@ -1,0 +1,79 @@
+name: Camera test / Teste de câmera
+description: Document a real device result. Registre o resultado de um teste real.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public report / Relato público**
+
+        Only test authorized devices. Never share credentials, network addresses, QR codes, serial numbers, logs or images.
+
+        Teste somente equipamentos autorizados. Não envie senhas, endereços de rede, QR codes, números de série, logs ou imagens.
+  - type: input
+    id: model
+    attributes:
+      label: Brand and model / Marca e modelo
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Android, app and firmware versions / Versões do Android, app e firmware
+      description: Mark unknown versions with a question mark. Use ? para versões desconhecidas.
+    validations:
+      required: true
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: Discovery / Descoberta
+      options:
+        - Untested / Não testado
+        - Works / Funcionou
+        - Fails / Falhou
+    validations:
+      required: true
+  - type: dropdown
+    id: playback
+    attributes:
+      label: Live video / Vídeo ao vivo
+      options:
+        - Untested / Não testado
+        - Works / Funcionou
+        - Fails / Falhou
+    validations:
+      required: true
+  - type: dropdown
+    id: audio
+    attributes:
+      label: Audio / Áudio
+      options:
+        - Untested / Não testado
+        - Works / Funcionou
+        - Fails / Falhou
+    validations:
+      required: true
+  - type: dropdown
+    id: movement
+    attributes:
+      label: Movement / Movimento
+      options:
+        - Untested / Não testado
+        - Works / Funcionou
+        - Fails / Falhou
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Test steps and observations / Passos e observações
+      description: Describe what you did and what happened. Descreva como foi o teste e o que aconteceu.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Privacidade
+      options:
+        - label: I removed private information. Removi todos os dados privados.
+          required: true
