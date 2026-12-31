@@ -1,37 +1,272 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101215"><title>LumeCam · Câmeras locais para Android</title>
-<meta name="description" content="Consulte 11 perfis de câmeras e descubra como ver sua casa em um único app Android pela rede local."><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101215;color:#f6f4ef;font:16px/1.55 system-ui,sans-serif;--hot:#ff9866;--edge:#313338}header,section,footer{max-width:1290px;width:89%;margin:auto}header,footer,nav,.logo,.actions,.views,.overlay{display:flex;align-items:center;gap:24px}header,footer,.overlay{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid var(--edge)}.logo{font-size:23px;letter-spacing:-1.2px;font-weight:750;gap:10px}nav,footer{font-size:14px;font-weight:550}a{text-decoration:none;color:inherit}nav a:hover,footer a:hover,.link:hover{color:var(--hot)}button,select{font:inherit;cursor:pointer;background:transparent;color:inherit}button,select,.cta{border:1px solid #46494f;border-radius:100px;padding:8px 16px}button:hover{border-color:var(--hot)}section{padding:clamp(55px,6vw,95px) 0;display:grid;align-items:center;grid-template-columns:45fr 55fr;gap:6%;border-bottom:1px solid var(--edge)}.hero{background:radial-gradient(ellipse at 80% 50%,#48271855,transparent 60%)}h1,h2{letter-spacing:-.066em;line-height:1.01;margin:20px 0;font-weight:650;text-wrap:balance}h1{font-size:clamp(46px,5.65vw,85px)}h2{font-size:clamp(34px,4vw,55px)}em{font-style:normal;color:var(--hot)}p{color:#b7b9bf;max-width:49ch;margin:16px 0}.hero p{font-size:clamp(16px,1.32vw,20px);max-width:40ch}small,label,.overlay{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--hot)}.actions{flex-wrap:wrap;gap:18px;margin:30px 0 16px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--hot);color:#211610;border:0;padding:15px 23px;font-weight:700}.cta:hover{background:#ffb78d}.link{font-size:15px;font-weight:600}.note{color:#979aa3;font-size:13px}.frame{background:#1a1c20;padding:9px;border-radius:29px;border:1px solid #393b40;box-shadow:0 24px 66px #0004}.picture{position:relative;overflow:hidden;border-radius:21px}.art{display:block;width:100%;transition:transform .65s ease}.picture[data-view="1"] .art{transform:scale(1.85);transform-origin:87% 55%}.picture[data-view="2"] .art{transform:scale(1.72);transform-origin:45% 100%}.overlay{position:absolute;inset:0 0 auto;padding:20px;background:linear-gradient(#17112485,transparent);color:white;font-size:11px}.overlay b{background:#171720aa;padding:6px 11px;border-radius:20px}.overlay b:before{content:'●';color:#ff996a;margin-right:6px}.views{gap:5px;padding:10px 0 1px}.views button{flex:1;border:0;font-size:14px;font-weight:600;color:#b8bac3;padding:10px 4px}.views button[aria-pressed=true]{background:#383a40;color:white}.views button[aria-pressed=true]:before{content:'● ';color:var(--hot)}.panel{padding:clamp(20px,3vw,42px);background:#1b1d21;border-radius:24px;border:1px solid var(--edge)}select{display:block;width:100%;padding:14px;background:#101215;border-radius:12px;margin:12px 0 16px}#result{font-weight:650}.panel p{font-size:14px}.panel .cta{background:transparent;color:white;border:1px solid #666;font-size:15px}.panel .cta:hover{border-color:var(--hot)}.steps{padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;display:flex;gap:20px;padding:19px 0;border-bottom:1px solid var(--edge);color:#d3d4d7}.steps li:before{content:'0' counter(step);color:var(--hot);font:15px monospace;padding-top:4px}footer{padding:36px 0;flex-wrap:wrap}body.en [lang=pt],body:not(.en) [lang=en]{display:none}:focus-visible{outline:3px solid #ffbe92;outline-offset:4px}@media(max-width:850px){section{grid-template-columns:1fr;gap:30px;padding:40px 0}h1{font-size:clamp(44px,10.6vw,72px)}nav a{display:none}header{padding:17px 0}.actions{margin:22px 0 13px;gap:15px}.cta{padding:14px 18px}.hero p{max-width:52ch}.frame{max-width:620px;width:100%;margin:auto}.overlay{padding:12px}.steps{margin:0}footer{gap:18px}.logo{font-size:21px}.note{font-size:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art{transition:none}}</style></head>
-<body id="top"><header><a class="logo" href="#top"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#ff945f"/><path d="M7 20Q20 1 33 20Q20 39 7 20" fill="#15171b"/><circle cx="20" cy="20" r="6" fill="#ff945f"/><circle cx="22" cy="18" r="2.5" fill="#15171b"/></svg>LumeCam</a><nav><a href="#models"><span lang="pt">Compatibilidade</span><span lang="en">Compatibility</span></a><a href="#start"><span lang="pt">Como usar</span><span lang="en">Setup</span></a><a href="https://github.com/pedrommp88-design/central-cameras.">GitHub ↗</a><button id="switch">English</button></nav></header>
-<main><section class="hero"><div><small>ANDROID 8.0+　 /　 OPEN SOURCE</small>
-<h1><span lang="pt">Sua casa.<br><em>Uma só tela.</em></span><span lang="en">Your home.<br><em>One screen.</em></span></h1>
-<p><span lang="pt">Veja câmeras de marcas diferentes no mesmo aplicativo, direto pelo Wi-Fi da sua casa.</span><span lang="en">View cameras from different brands in one Android app over your home Wi-Fi.</span></p>
-<div class="actions"><a class="cta" href="https://github.com/pedrommp88-design/central-cameras./releases/latest"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg><span lang="pt">Baixar APK</span><span lang="en">Get APK</span></a><a class="link" href="#models"><span lang="pt">Ver marcas ↓</span><span lang="en">Check brands ↓</span></a></div>
-<div class="note"><span lang="pt">O APK de depuração mantém o nome Câmeras do Tio.</span><span lang="en">The debug APK still uses the name Câmeras do Tio.</span></div></div>
-<div class="frame"><div class="picture" data-view="0"><svg class="art" viewBox="0 0 840 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#444882"/><stop offset="0.5" stop-color="#d57880"/><stop offset="1" stop-color="#ffbd77"/></linearGradient><linearGradient id="pool" x2="0" y2="1"><stop offset="0" stop-color="#513f62"/><stop offset="0.5" stop-color="#e68e72"/><stop offset="1" stop-color="#213e54"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop offset="0" stop-color="#753943"/><stop offset="0.5" stop-color="#f09b65"/><stop offset="1" stop-color="#ffce83"/></linearGradient><linearGradient id="wall" x2="0" y2="1"><stop offset="0" stop-color="#bd6950"/><stop offset="0.5" stop-color="#723e42"/><stop offset="1" stop-color="#332939"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffcb82"/><stop offset="1" stop-color="#ff9856" stop-opacity="0"/></radialGradient><pattern id="slat" width="7" height="8" patternUnits="userSpaceOnUse"><rect width="5" height="8" fill="#2a1e2a"/></pattern><filter id="grain"><feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter></defs>
-<rect width="840" height="405" fill="url(#sky)"/><circle cx="263" cy="235" r="201" fill="url(#glow)"/><circle cx="263" cy="235" r="56" fill="#ffeda9"/>
-<path fill="#ffbf99" opacity=".44" d="M22 147l211-15 82 3-160 11zm398-27 244-23 133 2-213 16zM108 226l163-6 111 4-166 5z"/><path stroke="#543451" stroke-width="2" fill="none" d="M351 147q9 0 13 6 5-9 16-10m-63 21q7 1 10 5 4-6 11-7m65-30 7 3 7-6"/>
-<path fill="#97526a" d="M0 195l67 25 53 36 43-8 102 48 106-56 35 4 81-54 77 11 112-60 164 51v210H0Z"/><path fill="#573b59" d="M0 220l80 27 84 63 69 19 94-43 66-6 99-47 195-5 153-67v282H0Z"/><path fill="#322a46" d="M0 266q158 100 274 87T840 214V540H0"/>
-<g transform="translate(0 403) scale(0.92)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(15 403) scale(1.48)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(30 403) scale(1.29)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(45 403) scale(1.1)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(60 403) scale(0.91)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(75 403) scale(1.47)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(90 403) scale(1.28)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(105 403) scale(1.09)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(120 403) scale(0.9)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(135 403) scale(0.71)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(150 403) scale(1.27)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(165 403) scale(1.08)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(180 403) scale(0.89)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(195 403) scale(0.7)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(210 403) scale(0.51)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(225 403) scale(1.07)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(240 403) scale(0.88)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(255 403) scale(0.75)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(270 403) scale(0.62)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(285 403) scale(1.24)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(300 403) scale(1.11)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(315 403) scale(0.98)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(330 403) scale(0.85)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(345 403) scale(0.72)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(360 403) scale(1.34)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(375 403) scale(1.21)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(390 403) scale(1.08)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(405 403) scale(0.95)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(420 403) scale(0.82)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(435 403) scale(1.44)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(450 403) scale(1.31)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(465 403) scale(1.18)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(480 403) scale(1.05)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(495 403) scale(1.67)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(510 403) scale(1.54)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(525 403) scale(1.41)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(540 403) scale(1.28)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(555 403) scale(1.15)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(570 403) scale(1.77)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(585 403) scale(1.64)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(600 403) scale(1.51)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(615 403) scale(1.38)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(630 403) scale(1.25)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(645 403) scale(1.87)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(660 403) scale(1.74)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(675 403) scale(1.61)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(690 403) scale(1.48)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(705 403) scale(2.1)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(720 403) scale(1.97)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(735 403) scale(1.84)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(750 403) scale(1.71)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(765 403) scale(1.58)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(780 403) scale(2.2)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(795 403) scale(2.07)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(810 403) scale(1.94)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(825 403) scale(1.81)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(840 403) scale(1.68)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(855 403) scale(2.3)" fill="#2a263e"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g>
-<path fill="#201c30" d="M0 398h840v242H0z"/><path fill="#583442" d="M0 471l785-70 55 109L0 632z"/>
-<path fill="#201b2c" d="M261 300l340-103 239 41v208l-579 32z"/><path fill="url(#wall)" d="M293 307l304-88v209l-304 31z"/><path fill="url(#slat)" d="M612 215l228 43v192l-228-24z"/>
-<path fill="#171828" d="M205 297l394-124 241 42v31l-241-43-394 116z"/><path fill="#ad624d" d="M205 319l394-116 241 43-31 8-211-36-302 93Z"/><path fill="url(#glass)" d="M316 321l229-59v159l-229 26Z"/>
-<path fill="#784043" d="M317 321l56-14v133l-56 7zm158-41 70-18v159l-32 4z"/><path fill="#382339" d="M342 410h52v-13h72v9h28v23l-152 16zM470 283h2v55h-2z"/><path fill="#fff3ad" d="M454 342q17-24 34 0z"/>
-<path stroke="#261e2b" stroke-width="8" d="M316 319v132m58-147v137m56-153v146m56-164v157m59-169v168"/><path fill="#161824" d="M581 247h25v187h-25zM245 457l356-37 239 20v22l-239-25-356 42z"/><path fill="#ffa75c" d="M253 473l350-39 237 24v3l-237-23-350 38z"/><path fill="#100f21" d="M633 287l155 22v123l-155-16z"/><path fill="url(#glass)" d="M643 297l135 20v15l-135-18z"/>
-<path fill="#ce826e" d="M72 535l528-67 240 39v133H0z"/><path fill="url(#pool)" d="M97 541l502-67 241 40v126H0z"/>
-<path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M310 511h9"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M423 548h32"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M536 585h55"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M419 622h10"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M532 532h33"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M415 569h56"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M528 606h11"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M411 516h34"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M524 553h57"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M407 590h12"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M520 627h35"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M403 537h58"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M516 574h13"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M399 611h36"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M512 521h59"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M395 558h14"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M508 595h37"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M391 632h60"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M504 542h15"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M387 579h38"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M500 616h61"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M383 526h16"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M496 563h39"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M379 600h62"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M492 637h17"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M375 547h40"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M488 584h63"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M371 621h18"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M484 531h41"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M367 568h64"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M480 605h19"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M363 515h42"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M476 552h65"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M359 589h20"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M472 626h43"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M355 536h66"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M468 573h21"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M351 610h44"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M464 520h67"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M347 557h22"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M460 594h45"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M343 631h68"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M456 541h23"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M339 578h46"/><path stroke="#ffdaa0" opacity=".45" stroke-width="3" d="M452 615h69"/><path stroke="#ffb783" opacity=".45" stroke-width="1" d="M335 525h24"/><path stroke="#ffdaa0" opacity=".45" stroke-width="2" d="M448 562h47"/><path stroke="#ffb783" opacity=".45" stroke-width="3" d="M331 599h70"/><path stroke="#ffdaa0" opacity=".45" stroke-width="1" d="M444 636h25"/><path stroke="#ffb783" opacity=".45" stroke-width="2" d="M327 546h48"/>
-<g transform="translate(80 500) scale(4.6)" fill="#171728"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(152 484) scale(2.7)" fill="#171728"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(12 535) scale(3.76)" fill="#171728"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(827 511) scale(4.27)" fill="#171728"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><g transform="translate(778 497) scale(2.02)" fill="#171728"><path d="M-1 0v-70h2V0zM0-100L-9-70l5-2-11 22 7-2-13 22 9-2-15 23L0-14 25-8 12-32l9 3L8-54l6 4-10-23 5 3Z"/></g><path fill="#101420" d="M0 427q38-24 67 16 49-31 74 15 71-29 103 39L0 628zm840-20q-78-8-89 56-85-16-106 26l195 56zM0 631l148-34 283 43H0z"/><rect width="840" height="640" filter="url(#grain)" opacity=".075"/></svg><div class="overlay"><b><span lang="pt">DEMONSTRAÇÃO</span><span lang="en">DEMO</span></b><span id="camNo">CAM 01</span></div></div>
-<div class="views"><button aria-pressed="true"><span lang="pt">Fachada</span><span lang="en">Front</span></button><button aria-pressed="false"><span lang="pt">Garagem</span><span lang="en">Garage</span></button><button aria-pressed="false"><span lang="pt">Piscina</span><span lang="en">Pool</span></button></div></div></section>
-<section id="models"><div><small>01　/　<span lang="pt">COMPATIBILIDADE</span><span lang="en">COMPATIBILITY</span></small><h2><span lang="pt">Sua câmera<br>está na lista?</span><span lang="en">Is your camera<br>on the list?</span></h2><p><span lang="pt">O app inclui 11 perfis de marca. O funcionamento pode variar conforme o modelo e o firmware. Consulte um perfil e compartilhe o resultado do seu teste.</span><span lang="en">The app includes 11 brand presets. Support varies by model and firmware. Look up a preset and share your test results.</span></p><a class="link" href="https://github.com/pedrommp88-design/central-cameras./blob/main/COMPATIBILITY.md"><span lang="pt">Consultar registro de testes ↗</span><span lang="en">View device reports ↗</span></a></div><div class="panel"><label for="brand"><span lang="pt">MARCA DA CÂMERA</span><span lang="en">CAMERA BRAND</span></label><select id="brand"><option>Intelbras</option><option>Hikvision</option><option>Dahua</option><option>Imou</option><option>Tapo</option><option>Ezviz</option><option>Yoosee</option><option>V380</option><option>iCSee / XMEye</option><option>CamHi</option><option>Giga</option><option value="other">Outra / Other</option></select><div id="result" aria-live="polite"></div><p lang="pt">Use apenas câmeras autorizadas. O relato é público. Omita IP, senha, QR code, número de série e imagens.</p><p lang="en">Only test authorized devices. Reports are public. Omit IPs, passwords, QR codes, serial numbers and images.</p><a class="cta" id="report" href="https://github.com/pedrommp88-design/central-cameras./issues/new"><span lang="pt">Relatar teste no GitHub ↗</span><span lang="en">Report a test on GitHub ↗</span></a></div></section>
-<section id="start"><div><small>02　/　ONVIF + RTSP</small><h2><span lang="pt">Da rede local<br>à imagem.</span><span lang="en">From Wi-Fi<br>to live video.</span></h2><a class="link" href="https://github.com/pedrommp88-design/central-cameras./blob/main/CONTRIBUTING.md"><span lang="pt">Contribuir no GitHub ↗</span><span lang="en">Contribute on GitHub ↗</span></a></div><ol class="steps"><li><span lang="pt">Conecte o celular e a câmera à mesma rede Wi-Fi.</span><span lang="en">Connect your phone and camera to the same Wi-Fi network.</span></li><li><span lang="pt">Toque em Adicionar câmera. Leia o QR code ou informe o IP nas opções avançadas.</span><span lang="en">Tap Adicionar câmera. Scan the QR code or enter the local IP in advanced settings.</span></li><li><span lang="pt">Confira os dados, salve a câmera e toque no cartão para abrir o vídeo.</span><span lang="en">Check the settings, save the camera and tap its card to open live video.</span></li></ol></section></main>
-<footer><a class="logo" href="#top"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#ff945f"/><path d="M7 20Q20 1 33 20Q20 39 7 20" fill="#15171b"/><circle cx="20" cy="20" r="6" fill="#ff945f"/><circle cx="22" cy="18" r="2.5" fill="#15171b"/></svg>LumeCam</a><a href="https://github.com/pedrommp88-design/central-cameras.">GitHub ↗</a><a href="https://github.com/pedrommp88-design/central-cameras./blob/main/LICENSE"><span lang="pt">Licença MIT</span><span lang="en">MIT license</span></a></footer>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LumeCam — Câmeras locais para Android</title>
+<meta name="theme-color" content="#101a1b">
+<meta name="description" content="Consulte 11 perfis de câmeras, baixe o app Android e veja como conectar seus dispositivos pela rede local com ONVIF e RTSP.">
+<meta property="og:title" content="LumeCam · Sua casa, de perto">
+<meta property="og:description" content="Um app Android para câmeras de diferentes marcas na sua rede local.">
+<meta property="og:image" content="https://pedrommp88-design.github.io/central-cameras./fachada.webp">
+<link rel="preload" href="fachada.webp" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23ff9866'/%3E%3Cpath d='M5 20Q20 0 35 20Q20 40 5 20' fill='%23101819'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23ff9866'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142020;--muted:#53605e;--warm:#ff9966;--paper:#f7f7f2;--line:#d3d9d4;--r:24px;--edge:clamp(20px,6vw,120px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.en [lang=pt],body:not(.en) [lang=en],[hidden]{display:none!important}
+button,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a{cursor:pointer;transition:background .2s,color .2s,transform .2s}
+button{border:none;background:none;padding:0}
+select{cursor:pointer}
+a{text-decoration:none}
+:focus-visible{outline:3px solid #ea632d;outline-offset:5px}
+.hero :focus-visible,footer :focus-visible{outline-color:#ffe3ac}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.logo{line-height:1.02;letter-spacing:-.056em;font-weight:600}
+h1{font-size:clamp(68px,7.25vw,122px);letter-spacing:-.065em}
+h2{font-size:clamp(43px,4.5vw,78px)}
+h3{font-size:clamp(24px,2.2vw,36px);line-height:1.12}
+svg{width:20px;height:20px;stroke-width:1.8;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.wrap{width:min(calc(100% - var(--edge)*2),1480px);margin:auto}
+.row,.logo,.pill,.cta,.round,.eyebrow,.textlink,nav{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.hero{position:relative;isolation:isolate;color:white;background:#122026;min-height:clamp(730px,96svh,1050px);display:flex;overflow:hidden}
+.hero>.wrap{display:flex;flex-direction:column;align-self:stretch;margin-block:0}
+.scene,.shade{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.scene img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:58% center;opacity:0;transition:opacity .6s,transform .55s}
+.scene .shown{opacity:1}
+.shade{z-index:-1;background:linear-gradient(90deg,#061112ec,rgba(5,16,19,.66) 31%,transparent 72%),linear-gradient(0deg,#061114eb,transparent 31%,transparent 74%,#0c151966)}
+header{min-height:92px;border-bottom:1px solid #ffffff38;position:relative;z-index:3}
+.logo{font-size:27px;gap:9px}
+.logo svg{width:39px;height:39px;stroke:none;fill:var(--warm)}
+nav{gap:clamp(18px,3vw,52px);font-size:15px;font-weight:500}
+nav a:hover,footer a:hover{color:var(--warm)}
+.round,.pill,.cta{border-radius:999px;justify-content:center;flex-shrink:0;font-weight:600;line-height:1.2}
+.round,.pill{border:1px solid #ffffff55;background:#1720214d;color:white;backdrop-filter:blur(14px);height:44px;min-width:44px}
+.pill{font-size:14px;padding-inline:16px;gap:8px}
+.round:hover,.pill:hover,.camera:hover{background:#ffffff2e}
+.cta{display:inline-flex;gap:10px;padding:18px 25px;background:var(--warm);color:#1b1b18;min-height:56px;font-size:16px}
+.cta:hover{background:#ffb48f;transform:translateY(-2px)}
+.cta.dark{background:var(--ink);color:white}
+.cta.dark:hover{background:#34504b}
+.intro{margin-block:auto;padding:64px 0 54px}
+.eyebrow,.tag,.mini{font:600 12px/1.4 ui-monospace,'Courier New',monospace;text-transform:uppercase;letter-spacing:.105em}
+.eyebrow{margin-bottom:24px;gap:10px}
+.eyebrow:before{content:'';width:25px;height:2px;background:#ec7942}
+.hero .eyebrow{color:#ffe3cf}
+.hero .eyebrow:before,.tag:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 5px #ff996625}
+.intro p{font-size:clamp(18px,1.45vw,24px);max-width:23em;line-height:1.43;color:#edf2f1;margin:22px 0 30px;text-wrap:pretty}
+.intro .row{gap:25px;flex-wrap:wrap}
+.textlink{display:inline-flex;gap:7px;font-weight:600;font-size:15px;line-height:1.4}
+.textlink:hover{text-decoration:underline;text-underline-offset:5px}
+.textlink svg{width:17px}
+.cameras{padding:22px 0 32px;border-top:1px solid #ffffff40;gap:18px}
+.camera{position:relative;border:1px solid #ffffff3b;display:flex;align-items:center;padding:6px 20px 6px 6px;gap:12px;border-radius:14px;font-size:15px;font-weight:600;background:#0b171b77;backdrop-filter:blur(14px)}
+.camera img{width:76px;height:52px;object-fit:cover;border-radius:9px}
+.camera[aria-pressed=true]{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm);background:#202422cc}
+.tag{display:flex;align-items:center;gap:10px;font-size:11px}
+.feedtools{gap:22px}
+#menu{display:none}
+#viewer{background:#0b1214;color:white;border:none;padding:0;height:100dvh;width:100vw;max-height:100dvh;max-width:100vw}
+#viewer[open]{display:flex;flex-direction:column;justify-content:center}
+#viewer img{width:100%;height:calc(100% - 164px);object-fit:contain}
+#viewer .row{width:92%;margin:auto;height:74px}
+#viewer .round{border-color:#ffffff55}
+body:has(dialog[open]){overflow:hidden}
+section.block{padding-block:clamp(70px,8vw,124px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.lead{font-size:18px;line-height:1.55;color:var(--muted);margin:22px 0;max-width:46ch}
+.panel{background:white;padding:clamp(22px,3vw,48px);border-radius:var(--r);box-shadow:0 12px 64px #1e392e0a;border:1px solid #e1e4df;min-width:0}
+label{font-size:15px;font-weight:600;display:block}
+select{width:100%;padding:14px 12px;border-radius:12px;border:1px solid #bdc7c2;background:#fff;margin:8px 0 18px;min-height:48px}
+.status{padding:18px;background:#f3f5ee;border-radius:14px;font-size:15px;margin-bottom:20px}
+.status p{color:var(--muted);margin-top:7px}
+.status svg{margin-right:4px}
+#reportbox{border-top:1px solid var(--line);padding-top:20px;margin-top:20px}
+.note{color:var(--muted);font-size:14px;line-height:1.55;margin:10px 0 20px}
+#setup{background:#182525;color:white}
+#setup .lead{color:#ced9d4}
+#setup .eyebrow{color:#ffba96}
+#setup .split{grid-template-columns:1fr 1fr}
+.steps{margin-top:32px}
+.steps button{width:100%;text-align:left;display:flex;align-items:center;padding:20px 0;border-top:1px solid #ffffff38;gap:15px;font-size:21px;letter-spacing:-.03em}
+.steps button:last-of-type{border-bottom:1px solid #ffffff38}
+.steps button b{font-size:13px;border:1px solid #ffffff55;min-width:32px;line-height:30px;text-align:center;border-radius:50%;font-weight:500}
+.steps button[aria-pressed=true]{color:#ffaf85}
+.steps button[aria-pressed=true] b{background:var(--warm);color:var(--ink);border-color:transparent}
+.steps svg{margin-left:auto}
+.demo{position:relative;min-height:470px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 30%,#506762,#263739);border:1px solid #ffffff19;border-radius:28px;overflow:hidden;padding:45px 20px}
+.demo:before,.demo:after{content:'';position:absolute;width:68%;aspect-ratio:1;border:1px solid #ffffff25;border-radius:50%;pointer-events:none}
+.demo:after{width:90%}
+.screen{color:var(--ink);background:var(--paper);max-width:345px;width:100%;padding:26px;border-radius:24px;position:relative;box-shadow:0 20px 55px #06120d44;z-index:1}
+.screen img{width:100%;height:135px;object-fit:cover;border-radius:14px;margin-top:18px}
+.screen .mini{color:#596765;font-size:10px;margin:0 0 18px}
+.screen .row{border-radius:14px;background:#ffdcc6;width:58px;height:58px;justify-content:center;margin-bottom:19px}
+.screen .row svg{width:30px;height:30px}
+.screen p{color:#4c5b56;line-height:1.5;margin:14px 0 0}
+.faq{align-items:start;grid-template-columns:.75fr 1.25fr}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-size:19px;line-height:1.35;font-weight:600;cursor:pointer;list-style:none;padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-weight:400;font-size:25px}
+details[open] summary:after{content:'−'}
+details p{color:var(--muted);margin-bottom:22px;max-width:65ch}
+footer{background:#101c1c;color:white;padding:62px 0 30px}
+footer .row{flex-wrap:wrap;gap:24px}
+footer h2{font-size:clamp(34px,4vw,60px)}
+footer .base{margin-top:48px;padding-top:26px;border-top:1px solid #ffffff38;font-size:14px}
+dialog#download{color:var(--ink);background:var(--paper);width:min(470px,92vw);border:none;border-radius:24px;padding:28px}
+dialog::backdrop{background:#051112b8;backdrop-filter:blur(6px)}
+#download .round{background:#e5ebe6;color:var(--ink)}
+#download h3{margin:18px 0}
+#download .cta{width:100%}
+.skip{position:fixed;left:-1000px;z-index:8;padding:15px;background:white}
+.skip:focus{left:0}
+@media(max-width:980px){
+nav{display:none}#menu{display:flex}nav.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 8px);right:0;background:#162422;width:min(340px,100%);padding:18px 24px;border-radius:20px;gap:0;box-shadow:0 18px 40px #0004}nav a{padding:15px 0}
+.camera{padding-right:10px;gap:8px;font-size:14px}.camera img{width:53px;height:42px}.cameras .row{gap:8px}.feedtools .tag{font-size:10px}
+.split{gap:5%}.hero{min-height:750px}.faq{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:740px){
+:root{--edge:5.5vw}
+header{min-height:73px}.logo{font-size:22px;gap:7px}.logo svg{width:32px;height:32px}
+header .row{gap:8px}.pill{padding:7px 12px}.hero{min-height:clamp(735px,100svh,960px)}
+.scene{bottom:auto;height:74%}.scene img{object-position:65% 50%}.shade{background:linear-gradient(#08151777,transparent 22%,#09141822 31%,#122026 68%)}
+.intro{margin:0;margin-top:auto;padding:clamp(215px,31svh,370px) 0 22px}
+.intro .eyebrow{font-size:10px;margin-bottom:15px}
+h1{font-size:clamp(48px,12.5vw,76px)}.intro p{font-size:17px;margin:15px 0 22px;max-width:34ch}.intro .row{gap:18px}
+.cta{min-height:50px;padding:15px 18px;font-size:15px}.textlink{font-size:14px}
+.cameras{padding:16px 0 22px;border-top:1px solid #ffffff26}.cameras>.row:first-child{width:100%;gap:10px}
+.camera{flex:1;flex-direction:column;padding:4px 4px 6px;font-size:13px;gap:4px;border-radius:11px}
+.camera img{width:100%;height:clamp(47px,12vw,77px);border-radius:7px}
+.feedtools{position:absolute;top:92px;left:var(--edge);right:var(--edge);justify-content:space-between}
+.tag{background:#08171788;border-radius:99px;padding:9px 14px;backdrop-filter:blur(8px)}
+.split,#setup .split{grid-template-columns:1fr;gap:30px}.lead{font-size:17px;margin:17px 0}.eyebrow{margin-bottom:16px}.steps{margin-top:22px}.steps button{font-size:18px;padding:14px 0}.demo{min-height:340px;padding:23px 16px}.screen{padding:21px}.screen img{height:105px}.panel{padding:21px}
+footer{padding-top:42px}footer .base{margin-top:32px}.faq{gap:20px}summary{font-size:18px}
+}
+@media(max-width:365px){.intro .row{gap:12px}.intro .cta{padding-inline:13px}.cameras>.row:first-child{gap:6px}h1{font-size:44px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#models"><span lang="pt">Pular para compatibilidade</span><span lang="en">Skip to compatibility</span></a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="i0" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i1" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="i2" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="i3" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i4" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="i5" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m8 0h5v-5"/></symbol><symbol id="i6" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m0 0h18M12 3q-8 9 0 18 8-9 0-18"/></symbol><symbol id="i7" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol><symbol id="i8" viewBox="0 0 24 24"><path d="M3 9q9-8 18 0M6 13q6-6 12 0M9 16q3-3 6 0M12 19h.01"/></symbol><symbol id="i9" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4m-7 0v-1m7-6h-.1"/></symbol><symbol id="i10" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></symbol><symbol id="i11" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m9 4v-5m0-3h.01"/></symbol><symbol id="i12" viewBox="0 0 24 24"><path d="M5 10l7 7 7-7"/></symbol></defs></svg>
+<main>
+<section class="hero">
+<div class="scene" aria-hidden="true"><img class="shown" fetchpriority="high" src="fachada.webp" alt=""><img  src="piscina.webp" alt=""><img  src="entrada.webp" alt=""></div><div class="shade"></div>
+<div class="wrap">
+<header class="row between"><a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13"/><path fill="#142020" d="M5 20Q20-1 35 20Q20 41 5 20"/><circle cx="20" cy="20" r="7"/><circle fill="#142020" cx="20" cy="20" r="3"/></svg>LumeCam</a>
+<nav id="nav"><a href="#models"><span lang="pt">Compatibilidade</span><span lang="en">Compatibility</span></a><a href="#setup"><span lang="pt">Como usar</span><span lang="en">Setup</span></a><a href="#faq"><span lang="pt">Dúvidas</span><span lang="en">FAQ</span></a><a href="https://github.com/pedrommp88-design/central-cameras.">GitHub <svg aria-hidden="true"><use href="#i2"/></svg></a></nav>
+<div class="row"><button class="pill" id="language" aria-label="Switch to English"><svg aria-hidden="true"><use href="#i6"/></svg><span lang="pt">EN</span><span lang="en">PT</span></button><button class="round" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true"><use href="#i3"/></svg></button></div>
+</header>
+<div class="intro"><div class="eyebrow">Android 8.0+ &nbsp; / &nbsp; <span lang="pt">Código aberto</span><span lang="en">Open source</span></div>
+<h1><span lang="pt">Sua casa,<br>de perto.</span><span lang="en">Home, up<br>close.</span></h1>
+<p><span lang="pt">Veja câmeras de diferentes marcas em um só app Android, pelo Wi-Fi da sua casa.</span><span lang="en">View cameras from different brands in a single Android app over your home Wi-Fi.</span></p>
+<div class="row"><button class="cta" data-get><svg aria-hidden="true"><use href="#i1"/></svg><span lang="pt">Baixar APK</span><span lang="en">Get APK</span></button><a href="#models" class="textlink"><span lang="pt">Ver marcas</span><span lang="en">Check brands</span> <svg aria-hidden="true"><use href="#i12"/></svg></a></div>
+</div>
+<div class="cameras row between"><div class="row"><button class="camera" aria-pressed="true"><img src="fachada.webp" alt=""><span lang="pt">Fachada</span><span lang="en">Front</span></button><button class="camera" aria-pressed="false"><img src="piscina.webp" alt=""><span lang="pt">Piscina</span><span lang="en">Pool</span></button><button class="camera" aria-pressed="false"><img src="entrada.webp" alt=""><span lang="pt">Entrada</span><span lang="en">Entry</span></button></div>
+<div class="row feedtools"><span class="tag"><span lang="pt">Demonstração</span><span lang="en">Demo</span> <span id="num">01 / 03</span></span><button id="expand" class="round" aria-label="Ampliar demonstração" data-en="Expand demo"><svg aria-hidden="true"><use href="#i5"/></svg></button></div></div>
+</div></section>
+<section id="models" class="wrap block split">
+<div><div class="eyebrow"><span lang="pt">Compatibilidade</span><span lang="en">Compatibility</span></div>
+<h2><span lang="pt">Encontre sua<br>marca.</span><span lang="en">Find your<br>brand.</span></h2>
+<p class="lead"><span lang="pt">O app inclui 11 perfis de câmera. Selecione uma marca para ver por onde começar. O resultado pode variar por modelo e firmware.</span><span lang="en">The app has 11 camera presets. Choose a brand for setup guidance. Results may vary by model and firmware.</span></p>
+<a class="textlink" href="https://github.com/pedrommp88-design/central-cameras./blob/main/COMPATIBILITY.md"><span lang="pt">Registro de testes</span><span lang="en">Device reports</span><svg aria-hidden="true"><use href="#i2"/></svg></a></div>
+<div class="panel"><label for="brand"><span lang="pt">Marca da câmera</span><span lang="en">Camera brand</span></label>
+<select id="brand"><option>Intelbras</option><option>Hikvision</option><option>Dahua</option><option>Imou</option><option>Tapo</option><option>Ezviz</option><option>Yoosee</option><option>V380</option><option>iCSee / XMEye</option><option>CamHi</option><option>Giga</option><option value="other">Outra / Other</option></select>
+<div class="status" aria-live="polite"><svg aria-hidden="true"><use href="#i11"/></svg><strong id="result"></strong><p id="tip"></p></div>
+<button class="textlink" id="toggle" aria-expanded="false" aria-controls="reportbox"><span lang="pt">Compartilhar meu teste</span><span lang="en">Share my test</span><svg aria-hidden="true"><use href="#i12"/></svg></button>
+<div id="reportbox" hidden>
+<label for="discovery"><span lang="pt">Descoberta da câmera</span><span lang="en">Camera discovery</span></label><select id="discovery"><option>Não testei</option><option>Funcionou</option><option>Falhou</option></select><label for="video"><span lang="pt">Vídeo ao vivo</span><span lang="en">Live video</span></label><select id="video"><option>Não testei</option><option>Funcionou</option><option>Falhou</option></select>
+<p class="note"><span lang="pt">O relato será público. Complete o modelo e as versões no GitHub. Não inclua IP, senha, QR code, imagens ou número de série.</span><span lang="en">Reports are public. Complete the model and versions on GitHub. Omit IPs, passwords, QR codes, images and serial numbers.</span></p>
+<a id="report" class="cta dark" href="https://github.com/pedrommp88-design/central-cameras./issues/new"><span lang="pt">Revisar no GitHub</span><span lang="en">Review on GitHub</span><svg aria-hidden="true"><use href="#i2"/></svg></a></div></div>
+</section>
+<section class="block" id="setup"><div class="wrap split">
+<div><div class="eyebrow">ONVIF &nbsp; / &nbsp; RTSP</div><h2><span lang="pt">Do Wi-Fi<br>à tela.</span><span lang="en">From Wi-Fi<br>to live view.</span></h2>
+<div class="steps"><button aria-pressed="true" aria-controls="guide"><b>1</b><span lang="pt">Conecte ao Wi-Fi</span><span lang="en">Connect to Wi-Fi</span><svg aria-hidden="true"><use href="#i0"/></svg></button><button aria-pressed="false" aria-controls="guide"><b>2</b><span lang="pt">Adicione a câmera</span><span lang="en">Add your camera</span><svg aria-hidden="true"><use href="#i0"/></svg></button><button aria-pressed="false" aria-controls="guide"><b>3</b><span lang="pt">Abra o vídeo</span><span lang="en">Open live view</span><svg aria-hidden="true"><use href="#i0"/></svg></button></div></div>
+<div class="demo" id="guide" aria-live="polite"><div class="screen" ><div class="mini"><span lang="pt">Passo</span><span lang="en">Step</span> 01 / 03</div><div class="row"><svg aria-hidden="true"><use href="#i8"/></svg></div><h3><span lang="pt">Na mesma rede</span><span lang="en">On the same network</span></h3><p><span lang="pt">Conecte o Android e a câmera à mesma rede local. No app do fabricante, confira se o modelo oferece ONVIF ou RTSP.</span><span lang="en">Connect Android and the camera to the same local network. In the manufacturer’s app, check whether the device offers ONVIF or RTSP.</span></p></div><div class="screen" hidden><div class="mini"><span lang="pt">Passo</span><span lang="en">Step</span> 02 / 03</div><div class="row"><svg aria-hidden="true"><use href="#i9"/></svg></div><h3><span lang="pt">QR code ou IP</span><span lang="en">QR code or IP</span></h3><p><span lang="pt">Toque em “Adicionar câmera” e leia a etiqueta do aparelho. Se a busca não encontrar o dispositivo, digite o IP local em “Opções avançadas”.</span><span lang="en">Tap “Adicionar câmera” and scan the device label. If discovery fails, enter the local IP in “Opções avançadas”.</span></p></div><div class="screen" hidden><div class="mini"><span lang="pt">Passo</span><span lang="en">Step</span> 03 / 03</div><div class="row"><svg aria-hidden="true"><use href="#i10"/></svg></div><h3><span lang="pt">Tudo pronto para ver</span><span lang="en">Ready to view</span></h3><p><span lang="pt">Confira a conta local da câmera, escolha um nome e toque em “Salvar câmera”. Abra o cartão da câmera para testar o vídeo.</span><span lang="en">Check the local camera account, give it a name and tap “Salvar câmera”. Open its card to test video playback.</span></p><img src="entrada.webp" alt=""></div></div>
+</div></section>
+<section class="wrap block split faq" id="faq"><div><div class="eyebrow"><span lang="pt">Ajuda</span><span lang="en">Help</span></div><h2><span lang="pt">Dúvidas<br>frequentes.</span><span lang="en">Common<br>questions.</span></h2></div>
+<div><details><summary><span lang="pt">Por que o APK tem outro nome?</span><span lang="en">Why does the APK have a different name?</span></summary><p><span lang="pt">LumeCam é o nome deste site. O aplicativo ainda se chama Câmeras do Tio. O arquivo de depuração é cameras-do-tio.apk e a página de versões fica no GitHub do projeto.</span><span lang="en">LumeCam is the name of this site. The app is still called Câmeras do Tio. Its debug build is cameras-do-tio.apk on GitHub Releases.</span></p></details><details><summary><span lang="pt">Funciona fora de casa?</span><span lang="en">Can I view cameras away from home?</span></summary><p><span lang="pt">O app foi desenvolvido para a rede local. Para testar em casa, use a mesma rede Wi-Fi da câmera. A demonstração deste site usa imagens ilustrativas.</span><span lang="en">This app is designed for local use. Test it on the same Wi-Fi network as your camera. The website demo uses illustrative images.</span></p></details><details><summary><span lang="pt">A câmera aparece, mas o vídeo não abre. E agora?</span><span lang="en">My camera appears but video fails. What next?</span></summary><p><span lang="pt">Descoberta e vídeo são etapas diferentes. Confira se o RTSP está habilitado no aparelho, verifique a conta local e teste novamente. O modelo e a versão do firmware podem afetar o resultado.</span><span lang="en">Discovery and playback are separate. Check that RTSP is enabled on your device, verify the local account and try again. Results may vary by model and firmware.</span></p></details><details><summary><span lang="pt">Preciso pagar para usar?</span><span lang="en">Does it cost anything?</span></summary><p><span lang="pt">O código do projeto é aberto sob a licença MIT. O APK pode ser baixado gratuitamente. Você precisa de uma câmera compatível e de um aparelho com Android 8 ou superior.</span><span lang="en">The project is MIT licensed and the APK is free to download. You need a compatible camera and a device running Android 8 or later.</span></p></details><details><summary><span lang="pt">Como ajudo sem ter uma câmera?</span><span lang="en">Can I help without a camera?</span></summary><p><span lang="pt">Você pode testar a navegação por teclado, revisar as traduções ou contribuir com testes em Kotlin. O guia do projeto explica como enviar uma alteração.</span><span lang="en">Test keyboard navigation, review translations or add Kotlin tests. The contribution guide explains how to submit a change.</span></p></details></div></section>
+</main>
+<footer><div class="wrap"><div class="row between"><h2><span lang="pt">Comece pela<br>primeira câmera.</span><span lang="en">Start with your<br>first camera.</span></h2><button class="cta" data-get><svg aria-hidden="true"><use href="#i1"/></svg><span lang="pt">Baixar APK</span><span lang="en">Get APK</span></button></div>
+<div class="row between base"><a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13"/><path fill="#142020" d="M5 20Q20-1 35 20Q20 41 5 20"/><circle cx="20" cy="20" r="7"/><circle fill="#142020" cx="20" cy="20" r="3"/></svg>LumeCam</a><div class="row"><a href="https://github.com/pedrommp88-design/central-cameras.">GitHub ↗</a><a href="https://github.com/pedrommp88-design/central-cameras./blob/main/CONTRIBUTING.md"><span lang="pt">Contribuir</span><span lang="en">Contribute</span> ↗</a><a href="https://github.com/pedrommp88-design/central-cameras./blob/main/LICENSE"><span lang="pt">Licença MIT</span><span lang="en">MIT license</span> ↗</a></div></div></div></footer>
+<dialog id="viewer" aria-labelledby="viewname"><div class="row between"><b id="viewname" aria-live="polite"></b><button class="round close" aria-label="Fechar" data-en="Close"><svg aria-hidden="true"><use href="#i4"/></svg></button></div><img id="full" alt=""><div class="row between"><button class="round" id="prev" aria-label="Anterior" data-en="Previous"><svg aria-hidden="true"><use href="#i7"/></svg></button><span class="tag"><span lang="pt">Demonstração</span><span lang="en">Demo</span></span><button class="round" id="next" aria-label="Próxima" data-en="Next"><svg aria-hidden="true"><use href="#i0"/></svg></button></div></dialog>
+<dialog id="download" aria-labelledby="title"><div class="row between"><div class="mini">Android 8.0+</div><button class="round close" aria-label="Fechar" data-en="Close"><svg aria-hidden="true"><use href="#i4"/></svg></button></div>
+<h3 id="title"><span lang="pt">Baixar o aplicativo</span><span lang="en">Get the app</span></h3>
+<p><span lang="pt">O aplicativo do LumeCam ainda se chama <b>Câmeras do Tio</b>. Na página de versões do GitHub, procure <b>cameras-do-tio.apk</b> na seção Assets.</span><span lang="en">The LumeCam app is still named <b>Câmeras do Tio</b>. On GitHub Releases, find <b>cameras-do-tio.apk</b> under Assets.</span></p>
+<p class="note"><span lang="pt">Versão de depuração para instalação manual. Use apenas câmeras próprias ou autorizadas.</span><span lang="en">Debug build for manual installation. Use only cameras you own or have permission to access.</span></p>
+<a class="cta dark" href="https://github.com/pedrommp88-design/central-cameras./releases/latest"><span lang="pt">Abrir versões no GitHub</span><span lang="en">Open GitHub Releases</span><svg aria-hidden="true"><use href="#i2"/></svg></a></dialog>
 <script>
-const views=document.querySelectorAll('.views button');views.forEach((button,i)=>button.onclick=()=>{views.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelector('.picture').dataset.view=i;document.getElementById('camNo').textContent='CAM 0'+(i+1)});
-
-const byId=id=>document.getElementById(id), brand=byId('brand'), lang=byId('switch');let en=false;
-function update(){document.title=en?'LumeCam · Local cameras for Android':'LumeCam · Câmeras locais para Android';document.body.classList.toggle('en',en);document.documentElement.lang=en?'en':'pt-BR';lang.textContent=en?'Português':'English';let other=brand.value==='other',name=other?(en?'Other':'Outra'):brand.value;
-byId('result').textContent=name+' · '+(other?(en?'No listed preset':'Sem perfil listado'):(en?'Preset only · unverified':'Perfil disponível · sem confirmação'));
-let fields=en?['Public report. Remove private data.','Model and firmware','Android and app version','Discovery (works / fails / untested)','Live video (works / fails / untested)','Steps and observations']:['Relato público. Remova dados privados.','Modelo e firmware','Versões do Android e app','Descoberta (funciona / falha / sem teste)','Vídeo ao vivo (funciona / falha / sem teste)','Passos e observações'];
-byId('report').href='https://github.com/pedrommp88-design/central-cameras./issues/new?'+new URLSearchParams({title:'[Device] '+name+' — ',body:fields.join('\n\n')})}
-lang.onclick=()=>{en=!en;update()};brand.onchange=update;update();
-</script></body></html>
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s))
+let en=new URL(location.href).searchParams.get('lang')==='en', active=0
+const t=(p,e)=>en?e:p
+function camera(i){
+  active=(i+3)%3
+  all('.camera').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===active)))
+  const photos=all('.scene img')
+  photos.forEach((img,n)=>img.classList.toggle('shown',n===active))
+  $('num').textContent='0'+(active+1)+' / 03'
+  $('full').src=photos[active].src
+  $('viewname').textContent=all('.camera')[active].querySelector(en?'[lang=en]':'[lang=pt]').textContent+' · '+$('num').textContent
+}
+all('.camera').forEach((b,i)=>b.onclick=()=>camera(i))
+$('expand').onclick=()=>$('viewer').showModal()
+$('prev').onclick=()=>camera(active-1)
+$('next').onclick=()=>camera(active+1)
+$('viewer').onkeydown=e=>{
+  if(e.key==='ArrowLeft')camera(active-1)
+  if(e.key==='ArrowRight')camera(active+1)
+}
+let start
+$('full').ontouchstart=e=>start=e.touches[0].clientX
+$('full').ontouchend=e=>{
+  const dx=e.changedTouches[0].clientX-start
+  if(Math.abs(dx)>55)camera(active+(dx<0?1:-1))
+}
+all('[data-get]').forEach(b=>b.onclick=()=>$('download').showModal())
+all('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+function menu(show){
+  $('nav').classList.toggle('open',show)
+  $('menu').setAttribute('aria-expanded',String(show))
+  $('menu').querySelector('use').setAttribute('href',show?'#i4':'#i3')
+}
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'))
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}})
+all('.steps button').forEach((b,i)=>b.onclick=()=>{
+  all('.steps button').forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)))
+  all('.screen').forEach((el,n)=>el.hidden=n!==i)
+})
+$('toggle').onclick=()=>{
+  $('reportbox').hidden=!$('reportbox').hidden
+  $('toggle').setAttribute('aria-expanded',String(!$('reportbox').hidden))
+}
+function report(){
+  const key=$('brand').value, other=key==='other', name=other?t('Outra','Other'):key
+  $('result').textContent=name+' · '+(other?t('Sem perfil listado','No preset listed'):t('Perfil disponível','Preset available'))
+  $('tip').textContent=other?t('Confira se o modelo oferece ONVIF ou RTSP. Tente o modo automático na mesma rede Wi-Fi.','Check for ONVIF or RTSP support and try automatic mode on the same Wi-Fi.'):
+    (key==='Tapo'?t('Procure a conta da câmera nas configurações avançadas do app Tapo. ','Look for Camera Account in Tapo’s advanced settings. '):
+    t('Ao adicionar a câmera, selecione ','When adding your camera, select ')+name+t(' e teste o vídeo. ',' and test playback. '))+
+    t('O perfil não garante compatibilidade com todos os modelos.','This preset does not guarantee compatibility with every model.')
+  const body=[t('Relato público. Não inclua dados privados.','Public report. Omit private details.'),t('Modelo e firmware','Model and firmware'),t('Versões do app e Android','App and Android versions'),t('Descoberta','Discovery')+' — '+$('discovery').value,t('Vídeo','Video')+' — '+$('video').value,t('Passos e observações','Steps and observations')].join('\n\n')
+  $('report').href='https://github.com/pedrommp88-design/central-cameras./issues/new?'+new URLSearchParams({title:'[Device] '+name+' — ',body})
+}
+$('brand').onchange=()=>{ $('video').selectedIndex=$('discovery').selectedIndex=0;report() }
+$('discovery').onchange=$('video').onchange=report
+function render(){
+  document.body.classList.toggle('en',en)
+  document.documentElement.lang=t('pt-BR','en')
+  document.title=t('LumeCam — Câmeras locais para Android','LumeCam — Local cameras for Android')
+  $('language').setAttribute('aria-label',t('Switch to English','Mudar para português'))
+  all('[data-en]').forEach(el=>{el.dataset.pt??=el.getAttribute('aria-label');el.setAttribute('aria-label',t(el.dataset.pt,el.dataset.en))})
+  all('#reportbox select').forEach(s=>Array.from(s.options).forEach((o,i)=>o.textContent=t(['Não testei','Funcionou','Falhou'][i],['Untested','Works','Fails'][i])))
+  camera(active);report()
+}
+$('language').onclick=()=>{en=!en;render()}
+render()
+</script>
+</body></html>
