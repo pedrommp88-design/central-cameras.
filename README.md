@@ -1,4 +1,26 @@
-# Câmeras do Tio
+# LumeCam · Câmeras do Tio
+
+**[Abrir demonstração / Open demo](https://pedrommp88-design.github.io/central-cameras./)** · [English demo](https://pedrommp88-design.github.io/central-cameras./?lang=en) · [Testar uma câmera / Report a device](https://github.com/pedrommp88-design/central-cameras./issues/new?template=device.yml)
+
+LumeCam é o site do app Android Câmeras do Tio. A demonstração usa imagens ilustrativas. O app reproduz câmeras compatíveis na rede local.
+
+LumeCam is the website for Câmeras do Tio, an Android viewer for local cameras. The website uses demo images. Device compatibility depends on model and firmware.
+
+## Primeira contribuição / First contribution
+
+| Tenho / I have | Como ajudar / How to help |
+| --- | --- |
+| Navegador / Browser | [Corrigir navegação por teclado no celular / Improve mobile keyboard navigation](https://github.com/pedrommp88-design/central-cameras./issues/2) |
+| Kotlin | [Testar resultados divergentes por recurso / Test mixed observations](https://github.com/pedrommp88-design/central-cameras./issues/1) |
+| Câmera própria / My own camera | [Registrar um teste real / Report a real test](https://github.com/pedrommp88-design/central-cameras./issues/new?template=device.yml) → [Registro / Evidence log](COMPATIBILITY.md) |
+
+Para enviar código, escolha uma tarefa aberta, crie um fork e abra um PR para a branch principal com os passos de teste. Nunca inclua senhas ou imagens privadas.
+
+For code changes, pick an open task, fork the repository and open a PR against main with your test steps. Never include passwords or private images.
+
+[Guia / Guide](CONTRIBUTING.md) · [Biblioteca Kotlin / Kotlin source](app/src/main/java/br/tio/cameras/compat/DeviceReport.kt) · [Atividade do projeto / Project activity](https://github.com/pedrommp88-design/central-cameras./actions/workflows/project-activity.yml)
+
+## App Android / Android app
 
 **Android 8.0+ · Kotlin · ONVIF · RTSP**  
 [Baixar APK / Download APK](../../releases/latest) · [Testes / Tests](../../actions/workflows/unit-tests.yml) · [Contribuir / Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
